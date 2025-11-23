@@ -101,10 +101,23 @@ public:
       return m_ptr;
     }
 
+    iterator operator++(int){
+      iterator temp = m_ptr;
+      m_ptr = m_ptr->next;
+      return temp;
+    }
+
     iterator operator--(){
       m_ptr = m_ptr->prev;
       return m_ptr;
     }
+
+    iterator operator--(int){
+      iterator temp = m_ptr;
+      m_ptr = m_ptr->prev;
+      return temp;
+    }
+
 
     reference operator*(){
       return m_ptr->data;
@@ -212,15 +225,13 @@ public:
      m_len = count;
    }
 
-  template <typename InputIt>
-
-
   /**
    * @brief Esse construtor construir uma lista encadeada dupla com nós cabaça e caldo, e com valores do intervalo passado como parametro do construtor
    * 
    * @param first ponteiro para o primeiro elemento do intervalo
    * @param last ponteiro para o elemento após o ultimo 
    */
+   template <typename InputIt>
   list(InputIt first, InputIt last) { 
     
     m_head = new Node;
@@ -374,16 +385,37 @@ public:
 
     return *this; 
   }
+
+  /**
+   * @brief faz a lista encadeada recebe os valores da lista passada (Array de valores que esta ao lado direito da igualdade).
+   * 
+   * @param ilist_ valores passado como argumentos
+   * @return list& a propria lista agora com os valores atribbuidos
+   */
   list& operator=(std::initializer_list<T> ilist_) { 
   
     //Mesmo motivo da função acima, eu não sei o que esta do lado direito da igualdade, então faço a limpeza para não fica com lixo na memoria.
     clear();
     auto runner = ilist_.begin();
 
-    while(runner != end()){
+    while(runner != ilist_.end()){
+      Node *nn = new Node(*runner);
 
+      Node *ultimovalido = m_tail->prev;
+      
+      ultimovalido->next = nn;
+      
+      nn->prev = ultimovalido;
+      
+      nn->next = m_tail;
+      
+      m_tail->prev = nn;
+      
+      ++runner;
     }
     
+    m_len = ilist_.size();
+
     return *this; 
   }
 
@@ -445,22 +477,173 @@ public:
     m_len = 0;  
 
   }
-  T front() { /* TODO */ return T{}; }
-  T front() const { /* TODO */ return T{}; }
-  T back() { /* TODO */ return T{}; }
-  T back() const { /* TODO */ return T{}; }
+  T front() {  return T{m_head->next->data}; }
+  T front() const { return T{m_head->next->data}; }
+  T back() {  return T{m_tail->prev->data}; }
+  T back() const {  return T{m_tail->prev->data}; }
 
-  void push_front(const T& value_) { /* TODO */ }
-  void push_back(const T& value_) { /* TODO */ }
-  void pop_front() { /* TODO */ }
-  void pop_back() { /* TODO */ }
+  /**
+   * @brief Adicionar um novo node ao inicio da lista encadeada
+   * 
+   * @param value_ valor que o novo node recebera 
+   */
+  void push_front(const T& value_) { 
+    Node* nn = new Node(value_);
+
+    nn->next = m_head->next;
+    nn->prev = m_head;
+
+    Node* primeiro = m_head->next;
+
+    primeiro->prev = nn;
+    m_head->next = nn;
+
+    ++m_len;
+  }
+
+  /**
+   * @brief Adicionar um elemento ao final da lista encadeada
+   * 
+   * @param value_ valor que o novo elemento terá
+   */
+  void push_back(const T& value_) { 
+    Node *nn = new Node(value_);
+
+    nn->next = m_tail;
+    nn->prev = m_tail->prev;
+
+    Node* ultimo = m_tail->prev;
+    ultimo->next = nn;
+    m_tail->prev = nn;
+
+    ++m_len;
+  }
+
+  /**
+   * @brief remover o primeiro elemento da lista encadeada
+   * 
+   */
+  void pop_front() { 
+    //Caso trivial, não vou apaga os nó cabeça e nem calda
+    if(size() == 0){
+      return;
+    }
+    else{
+
+      Node* todelete = m_head->next;
+
+      m_head->next = todelete->next;
+      todelete->next = m_head;
+
+      //
+      delete todelete;
+
+      --m_len;
+    }
+  }
+
+  /**
+   * @brief remover o ultimo elemento da lista encadeada
+   * 
+   */
+  void pop_back() { 
+  
+    if(size() == 0){
+      return;
+    }
+    else{
+
+      Node* todelete = m_tail->prev;
+
+      m_tail->prev = todelete->prev;
+      todelete->prev->next = m_tail;
+
+      delete todelete;
+
+      --m_len;
+    }
+  }
 
   //=== [IV-a] MODIFIERS W/ ITERATORS
+  /**
+   * @brief esse metodo faz a substituição dos valores da lista encadeada para os valores do intervalo passado como parametro
+   * 
+   * @param first_ ponteiro para o primeiro elemento do intervalo
+   * @param last_ ponteiro para o elemento após o ultimo
+   */
   template <class InItr>
-  void assign(InItr first_, InItr last_) { /* TODO */ }
-  void assign(std::initializer_list<T> ilist_) { /* TODO */ }
+  void assign(InItr first_, InItr last_) { 
+    
+    //Faça a distruição dos nós que a lista tem;
+    clear();
 
-  iterator insert(iterator pos_, const T& value_) { /* TODO */ return iterator{}; }
+    auto runner = first_;
+
+    while(runner != last_)
+    {
+      Node* nn = new Node(*runner);
+
+      Node* ultimo = m_tail->prev;
+
+      ultimo->next = nn;
+
+      nn->prev = ultimo;
+
+      nn->next = m_tail;
+
+      m_tail->prev = nn;
+
+      ++runner;
+    }
+
+    m_len = std::distance(first_, last_);
+   }
+
+  /**
+   * @brief esse metodo faz a substituição dos valores da lista encadeada para os valores passados na forma de lista 
+   * 
+   * @param ilist_ lista de valores
+   */
+  void assign(std::initializer_list<T> ilist_) { 
+    assign(ilist_.begin(), ilist_.end());
+  }
+
+  /**
+   * @brief função auxiliar para retorna o nó anterior ao iterator
+   * 
+   */
+  [[nodiscard]]Node* before_idx(iterator pos){
+
+    Node* runner = m_head->next;
+    while (runner != m_tail and iterator(runner) != pos) {
+        runner = runner->next;
+    }
+    return runner;
+  }
+
+  /**
+   * @brief inserir um novo elemento antes do iterator passado
+   * 
+   * @param pos_ iterator passado como parametro do metodo
+   * @param value_ valor que o nó vai receber
+   * @return iterator um iterator apontado para o novo elemento inserido
+   */
+  iterator insert(iterator pos_, const T& value_) { 
+  
+    Node* nn = new Node(value_);
+    
+    Node* temp = before_idx(pos_);
+
+    nn->next = temp;
+    nn->prev = temp->prev;
+
+    temp->prev->next = nn;
+    temp->prev = nn;
+
+    ++m_len;
+
+  return iterator(nn);
+ }
   template <typename InItr>
   iterator insert(iterator pos_, InItr first_, InItr last_) { /* TODO */
     return iterator{};
@@ -479,14 +662,63 @@ public:
 };
 
 //=== [VI] OPETARORS
+
+/**
+ * @brief verificar se duas listas encadeadas são iguais
+ * 
+ * @return true se as listas forem iguais
+ * @return false se as listas tiverem ao menos um elemento diferente
+ */
 template <typename T>
 inline bool operator==(const sc::list<T>& l1_, const sc::list<T>& l2_) {
-  /* TODO */ return true;
+
+  if(l1_.size() != l2_.size())
+  {
+    return false;
+  }
+
+  auto iniciol1 = l1_.cbegin();
+  auto iniciol2 = l2_.cbegin();
+
+  while(iniciol1 != l1_.cend()){
+
+    if(*iniciol1 != *iniciol2){
+      return false;
+    }
+    ++iniciol1;
+    ++iniciol2;
+  }
+
+  return true;
 }
 
+/**
+ * @brief verificar se duas listas encadeadas são diferentes
+ * 
+ * @return true se caso as listas forem diferentes
+ * @return false se caso as listas diferente ao menos um elemento igual
+ */
 template <typename T>
 inline bool operator!=(const sc::list<T>& l1_, const sc::list<T>& l2_) {
-  /* TODO */ return true;
+  
+  if(l1_.size() != l2_.size()){
+    return true;
+  }
+
+  auto iniciol1 = l1_.cbegin();
+  auto iniciol2 = l2_.cbegin();
+
+  while(iniciol1 != l1_.cend()){
+
+    if(*iniciol1 != *iniciol2){
+      return true;
+    }
+    ++iniciol1;
+    ++iniciol2;
+  }
+
+  return false;
+
 }
 }  // namespace sc
 #endif

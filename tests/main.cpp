@@ -166,33 +166,33 @@ int main() {
     EXPECT_EQ(list1.size(), list4.size());
     EXPECT_EQ(list5, list6);
   }
-//
-//  {
-//    BEGIN_TEST(tm, "AssignMethodInitializerList", "AssignMethodInitializerList");
-//    // Testing assign in empty list
-//    which_lib::list<int> list1;
-//    list1.assign({ 1, 2, 3, 4, 5 });
-//    EXPECT_EQ(list1.size(), 5);
-//    EXPECT_EQ(list1, (which_lib::list<int>{ 1, 2, 3, 4, 5 }));
-//
-//    // Testing assign in list with same size
-//    which_lib::list<int> list2{ 5, 4, 6, 2, 1 };
-//    list2.assign({ 1, 2, 3, 4, 5 });
-//    EXPECT_EQ(list2.size(), 5);
-//    EXPECT_EQ(list2, (which_lib::list<int>{ 1, 2, 3, 4, 5 }));
-//
-//    // Testing assign in list with different size
-//    which_lib::list<int> list3{ 5, 3, 4 };
-//    list3.assign({ 1, 2, 3, 4, 5 });
-//    EXPECT_EQ(list3.size(), 5);
-//    EXPECT_EQ(list3, (which_lib::list<int>{ 1, 2, 3, 4, 5 }));
-//
-//    // Testing assign in two empty lists
-//    which_lib::list<int> list4;
-//    list4.assign({});
-//    EXPECT_EQ(list4.size(), 0);
-//    EXPECT_EQ(list4, (which_lib::list<int>{}));
-//  }
+
+  {
+    BEGIN_TEST(tm, "AssignMethodInitializerList", "AssignMethodInitializerList");
+    // Testing assign in empty list
+    which_lib::list<int> list1;
+    list1.assign({ 1, 2, 3, 4, 5 });
+    EXPECT_EQ(list1.size(), 5);
+    EXPECT_EQ(list1, (which_lib::list<int>{ 1, 2, 3, 4, 5 }));
+
+    // Testing assign in list with same size
+    which_lib::list<int> list2{ 5, 4, 6, 2, 1 };
+    list2.assign({ 1, 2, 3, 4, 5 });
+    EXPECT_EQ(list2.size(), 5);
+    EXPECT_EQ(list2, (which_lib::list<int>{ 1, 2, 3, 4, 5 }));
+
+    // Testing assign in list with different size
+    which_lib::list<int> list3{ 5, 3, 4 };
+    list3.assign({ 1, 2, 3, 4, 5 });
+    EXPECT_EQ(list3.size(), 5);
+    EXPECT_EQ(list3, (which_lib::list<int>{ 1, 2, 3, 4, 5 }));
+
+    // Testing assign in two empty lists
+    which_lib::list<int> list4;
+    list4.assign({});
+    EXPECT_EQ(list4.size(), 0);
+    EXPECT_EQ(list4, (which_lib::list<int>{}));
+  }
 
 #ifdef MOVE_SYNTAX_IMPLEMENTED
   // // {
@@ -213,276 +213,276 @@ int main() {
   // //         EXPECT_EQ( i+1, list2[i] );
   // // }
 #endif
-//
-//  {
-//    BEGIN_TEST(tm, "ListInitializerAssign", "initializer list assignment");
-//    // Range = the entire list.
-//    which_lib::list<int> list = { 1, 2, 3, 4, 5 };
-//
-//    EXPECT_EQ(list.size(), 5);
-//    EXPECT_FALSE(list.empty());
-//
-//    // recover elements to test.
-//    auto i{ 1 };
-//    for (auto e : list)
-//      EXPECT_EQ(e, i++);
-//  }
-//
-//  {
-//    BEGIN_TEST(tm, "Clear", "clear");
-//    // Range = the entire list.
-//    which_lib::list<int> list = { 1, 2, 3, 4, 5 };
-//
-//    EXPECT_EQ(list.size(), 5);
-//    EXPECT_FALSE(list.empty());
-//
-//    list.clear();
-//
-//    EXPECT_EQ(list.size(), 0);
-//    EXPECT_TRUE(list.empty());
-//  }
-//
-//  {
-//    BEGIN_TEST(tm, "PushFront", "PushFront");
-//    // #1 From an empty list.
-//    which_lib::list<int> list;
-//
-//    EXPECT_TRUE(list.empty());
-//    for (auto i{ 0 }; i < 5; ++i) {
-//      list.push_front(i + 1);
-//      EXPECT_EQ(list.size(), i + 1);
-//    }
-//    EXPECT_FALSE(list.empty());
-//
-//    auto i{ 5 };
-//    for (const auto& e : list)
-//      EXPECT_EQ(e, i--);
-//
-//    // REmove all elements.
-//    list.clear();
-//    EXPECT_TRUE(list.empty());
-//    for (auto i{ 0u }; i < 5; ++i) {
-//      list.push_front(i + 1);
-//      EXPECT_EQ(list.size(), i + 1);
-//    }
-//    EXPECT_FALSE(list.empty());
-//
-//    i = 5;
-//    for (const auto& e : list) {
-//      EXPECT_EQ(e, i--);
-//    }
-//  }
-//
-//  {
-//    BEGIN_TEST(tm, "PushBack", "PushBack");
-//    // #1 From an empty list.
-//    which_lib::list<int> list;
-//
-//    EXPECT_TRUE(list.empty());
-//    for (auto i{ 0 }; i < 5; ++i) {
-//      list.push_back(i + 1);
-//      EXPECT_EQ(list.size(), i + 1);
-//    }
-//    EXPECT_FALSE(list.empty());
-//
-//    auto i{ 0 };
-//    for (const auto& e : list)
-//      EXPECT_EQ(e, ++i);
-//
-//    // REmove all elements.
-//    list.clear();
-//    EXPECT_TRUE(list.empty());
-//    for (auto i{ 0 }; i < 5; ++i) {
-//      list.push_back(i + 1);
-//      EXPECT_EQ(list.size(), i + 1);
-//    }
-//    EXPECT_FALSE(list.empty());
-//
-//    i = 0;
-//    for (const auto& e : list)
-//      EXPECT_EQ(e, ++i);
-//  }
-//
-//  {
-//    BEGIN_TEST(tm, "PopBack", "PopBack");
-//    // #1 From an empty list.
-//    which_lib::list<int> list{ 1, 2, 3, 4, 5 };
-//
-//    EXPECT_FALSE(list.empty());
-//    while (not list.empty()) {
-//      list.pop_back();
-//      // Checke whether we have the same list except for the last.
-//      auto i{ 0 };
-//      for (const auto& e : list)
-//        EXPECT_EQ(e, ++i);
-//    }
-//  }
-//
-//  {
-//    BEGIN_TEST(tm, "PopFront", "PopFront");
-//    // #1 From an empty list.
-//    which_lib::list<int> list{ 1, 2, 3, 4, 5 };
-//
-//    auto start{ 1 };
-//    EXPECT_FALSE(list.empty());
-//    while (not list.empty()) {
-//      list.pop_front();
-//      // Checke whether we have the same list except for the last.
-//      auto i{ start };
-//      for (const auto& e : list)
-//        EXPECT_EQ(e, ++i);
-//      start++;
-//    }
-//  }
-//
-//  {
-//    BEGIN_TEST(tm, "Front", "front");
-//    // #1 From an empty list.
-//    which_lib::list<int> list{ 1, 2, 3, 4, 5 };
-//
-//    auto i{ 0 };
-//    while (not list.empty()) {
-//      auto current_size = list.size();
-//      EXPECT_EQ(list.front(), ++i);
-//      EXPECT_EQ(current_size, list.size());
-//      list.pop_front();
-//    }
-//  }
-//
-//  {
-//    BEGIN_TEST(tm, "FrontConst", "FrontConst");
-//    // #1 From an empty list.
-//    const which_lib::list<int> list{ 1, 2, 3, 4, 5 };
-//    EXPECT_EQ(list.front(), 1);
-//
-//    const which_lib::list<char> list2{ 'a', 'e', 'i', 'o', 'u' };
-//    EXPECT_EQ(list2.front(), 'a');
-//  }
-//
-//  {
-//    BEGIN_TEST(tm, "Back", "Back");
-//    // #1 From an empty list.
-//    which_lib::list<int> list{ 1, 2, 3, 4, 5 };
-//
-//    auto i{ 5 };
-//    while (not list.empty()) {
-//      auto current_size = list.size();
-//      EXPECT_EQ(list.back(), i--);
-//      EXPECT_EQ(current_size, list.size());
-//      list.pop_back();
-//    }
-//  }
-//
-//  {
-//    BEGIN_TEST(tm, "BackConst", "BackConst");
-//    // #1 From an empty list.
-//    const which_lib::list<int> list{ 1, 2, 3, 4, 5 };
-//    EXPECT_EQ(list.back(), 5);
-//
-//    const which_lib::list<char> list2{ 'a', 'e', 'i', 'o', 'u' };
-//    EXPECT_EQ(list2.back(), 'u');
-//  }
-//
-//  // {
-//  //     BEGIN_TEST(tm, "AssignCountValue","AssignCountValue");
-//  //     // #1 From an empty list.
-//  //     which_lib::list<long> list{ 1, 2, 3, 4, 5 };
-//
-//  //     EXPECT_EQ( list.size(), 5 );
-//
-//  //     // Test assign with a count smaller than the original list size.
-//  //     long value{-4};
-//  //     list.assign( 3, value );
-//  //     EXPECT_EQ( list.size(), 3 );
-//  //     // Capacity should be the same.
-//  //     // EXPECT_EQ( list.capacity(), original_cap );
-//  //     // Verify the elements.
-//  //     for ( auto i{0u} ; i < list.size() ; ++i )
-//  //         EXPECT_EQ( value, list[i] );
-//
-//  //     // Test assign with a count GREATER than the original list size.
-//  //     long new_value{42};
-//  //     list.assign( 10, new_value );
-//  //     EXPECT_EQ( list.size(), 10 );
-//  //     EXPECT_GE( list.capacity(), original_cap );
-//  //     // Verify the elements.
-//  //     for ( auto i{0u} ; i < list.size() ; ++i )
-//  //         EXPECT_EQ( new_value, list[i] );
-//  // }
-//
-//  {
-//    BEGIN_TEST(tm, "OperatorEqual", "OperatorEqual");
-//    // #1 From an empty list.
-//    which_lib::list<int> list{ 1, 2, 3, 4, 5 };
-//    which_lib::list<int> list2{ 1, 2, 3, 4, 5 };
-//    which_lib::list<int> list3{ 1, 2, 8, 4, 5 };
-//    which_lib::list<int> list4{ 8, 4, 5 };
-//
-//    EXPECT_EQ(list, list2);
-//    EXPECT_TRUE(not(list == list3));
-//    EXPECT_TRUE(not(list == list4));
-//  }
-//
-//  {
-//    BEGIN_TEST(tm, "OperatorDifferent", "OperatorDifferent");
-//    // #1 From an empty list.
-//    which_lib::list<int> list{ 1, 2, 3, 4, 5 };
-//    which_lib::list<int> list2{ 1, 2, 3, 4, 5 };
-//    which_lib::list<int> list3{ 1, 2, 8, 4, 5 };
-//    which_lib::list<int> list4{ 8, 4, 5 };
-//
-//    EXPECT_TRUE(not(list != list2));
-//    EXPECT_NE(list, list3);
-//    EXPECT_NE(list, list4);
-//  }
-//
-//  {
-//    BEGIN_TEST(tm, "InsertSingleValueAtPosition", "InsertSingleValueAtPosition");
-//    // #1 From an empty list.
-//    which_lib::list<int> list{ 1, 2, 4, 5, 6 };
-//
-//    // Insert at front
-//    list.insert(list.begin(), 0);
-//    EXPECT_EQ(list, (which_lib::list<int>{ 0, 1, 2, 4, 5, 6 }));
-//
-//    // Insert in the middle
-//    list.insert(std::next(list.begin(), 3), 3);
-//    EXPECT_EQ(list, (which_lib::list<int>{ 0, 1, 2, 3, 4, 5, 6 }));
-//
-//    // Insert at the end
-//    list.insert(list.end(), 7);
-//    EXPECT_EQ(list, (which_lib::list<int>{ 0, 1, 2, 3, 4, 5, 6, 7 }));
-//  }
-//
-//  {
-//    BEGIN_TEST(tm, "InsertRange", "InsertRange");
-//    // Aux arrays.
-//    which_lib::list<int> list1{ 1, 2, 3, 4, 5 };
-//    which_lib::list<int> list2{ 1, 2, 3, 4, 5 };
-//    which_lib::list<int> source{ 6, 7, 8, 9, 10 };
-//
-//    // Inset at the beginning.
-//    list1.insert(list1.begin(), source.begin(), source.end());
-//    EXPECT_EQ(list1, (which_lib::list<int>{ 6, 7, 8, 9, 10, 1, 2, 3, 4, 5 }));
-//
-//    // In the middle
-//    list1 = list2;
-//    list1.insert(std::next(list1.begin(), 2), source.begin(), source.end());
-//
-//    EXPECT_EQ(list1, (which_lib::list<int>{ 1, 2, 6, 7, 8, 9, 10, 3, 4, 5 }));
-//
-//    // At the end
-//    list1 = list2;
-//    list1.insert(list1.end(), source.begin(), source.end());
-//    EXPECT_EQ(list1, (which_lib::list<int>{ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 }));
-//
-//    //Comentario do professor
-//    // // Outside
-//    // list1 = list2;
-//    // list1.insert( std::next( list1.end(), 2 ) , source.begin(), source.end()
-//    // ); EXPECT_EQ( list1 , ( which_lib::list<int>{ 1, 2, 3, 4, 5 } ) );
-//    //Fim 
-//  }
+
+  {
+    BEGIN_TEST(tm, "ListInitializerAssign", "initializer list assignment");
+    // Range = the entire list.
+    which_lib::list<int> list = { 1, 2, 3, 4, 5 };
+
+    EXPECT_EQ(list.size(), 5);
+    EXPECT_FALSE(list.empty());
+
+    // recover elements to test.
+    auto i{ 1 };
+    for (auto e : list)
+      EXPECT_EQ(e, i++);
+  }
+
+  {
+    BEGIN_TEST(tm, "Clear", "clear");
+    // Range = the entire list.
+    which_lib::list<int> list = { 1, 2, 3, 4, 5 };
+
+    EXPECT_EQ(list.size(), 5);
+    EXPECT_FALSE(list.empty());
+
+    list.clear();
+
+    EXPECT_EQ(list.size(), 0);
+    EXPECT_TRUE(list.empty());
+  }
+
+  {
+    BEGIN_TEST(tm, "PushFront", "PushFront");
+    // #1 From an empty list.
+    which_lib::list<int> list;
+
+    EXPECT_TRUE(list.empty());
+    for (auto i{ 0 }; i < 5; ++i) {
+      list.push_front(i + 1);
+      EXPECT_EQ(list.size(), i + 1);
+    }
+    EXPECT_FALSE(list.empty());
+
+    auto i{ 5 };
+    for (const auto& e : list)
+      EXPECT_EQ(e, i--);
+
+    // REmove all elements.
+    list.clear();
+    EXPECT_TRUE(list.empty());
+    for (auto i{ 0u }; i < 5; ++i) {
+      list.push_front(i + 1);
+      EXPECT_EQ(list.size(), i + 1);
+    }
+    EXPECT_FALSE(list.empty());
+
+    i = 5;
+    for (const auto& e : list) {
+      EXPECT_EQ(e, i--);
+    }
+  }
+
+  {
+    BEGIN_TEST(tm, "PushBack", "PushBack");
+    // #1 From an empty list.
+    which_lib::list<int> list;
+
+    EXPECT_TRUE(list.empty());
+    for (auto i{ 0 }; i < 5; ++i) {
+      list.push_back(i + 1);
+      EXPECT_EQ(list.size(), i + 1);
+    }
+    EXPECT_FALSE(list.empty());
+
+    auto i{ 0 };
+    for (const auto& e : list)
+      EXPECT_EQ(e, ++i);
+
+    // REmove all elements.
+    list.clear();
+    EXPECT_TRUE(list.empty());
+    for (auto i{ 0 }; i < 5; ++i) {
+      list.push_back(i + 1);
+      EXPECT_EQ(list.size(), i + 1);
+    }
+    EXPECT_FALSE(list.empty());
+
+    i = 0;
+    for (const auto& e : list)
+      EXPECT_EQ(e, ++i);
+  }
+
+  {
+    BEGIN_TEST(tm, "PopBack", "PopBack");
+    // #1 From an empty list.
+    which_lib::list<int> list{ 1, 2, 3, 4, 5 };
+
+    EXPECT_FALSE(list.empty());
+    while (not list.empty()) {
+      list.pop_back();
+      // Checke whether we have the same list except for the last.
+      auto i{ 0 };
+      for (const auto& e : list)
+        EXPECT_EQ(e, ++i);
+    }
+  }
+
+ {
+   BEGIN_TEST(tm, "PopFront", "PopFront");
+   // #1 From an empty list.
+   which_lib::list<int> list{ 1, 2, 3, 4, 5 };
+   auto start{ 1 };
+   EXPECT_FALSE(list.empty());
+   while (not list.empty()) {
+     list.pop_front();
+     // Checke whether we have the same list except for the last.
+     auto i{ start };
+     for (const auto& e : list)
+       EXPECT_EQ(e, ++i);
+     start++;
+   }
+ }
+
+
+  {
+    BEGIN_TEST(tm, "Front", "front");
+    // #1 From an empty list.
+    which_lib::list<int> list{ 1, 2, 3, 4, 5 };
+
+    auto i{ 0 };
+    while (not list.empty()) {
+      auto current_size = list.size();
+      EXPECT_EQ(list.front(), ++i);
+      EXPECT_EQ(current_size, list.size());
+      list.pop_front();
+    }
+  }
+
+  {
+    BEGIN_TEST(tm, "FrontConst", "FrontConst");
+    // #1 From an empty list.
+    const which_lib::list<int> list{ 1, 2, 3, 4, 5 };
+    EXPECT_EQ(list.front(), 1);
+
+    const which_lib::list<char> list2{ 'a', 'e', 'i', 'o', 'u' };
+    EXPECT_EQ(list2.front(), 'a');
+  }
+
+  {
+    BEGIN_TEST(tm, "Back", "Back");
+    // #1 From an empty list.
+    which_lib::list<int> list{ 1, 2, 3, 4, 5 };
+
+    auto i{ 5 };
+    while (not list.empty()) {
+      auto current_size = list.size();
+      EXPECT_EQ(list.back(), i--);
+      EXPECT_EQ(current_size, list.size());
+      list.pop_back();
+    }
+  }
+
+  {
+    BEGIN_TEST(tm, "BackConst", "BackConst");
+    // #1 From an empty list.
+    const which_lib::list<int> list{ 1, 2, 3, 4, 5 };
+    EXPECT_EQ(list.back(), 5);
+
+    const which_lib::list<char> list2{ 'a', 'e', 'i', 'o', 'u' };
+    EXPECT_EQ(list2.back(), 'u');
+  }
+
+  // {
+  //     BEGIN_TEST(tm, "AssignCountValue","AssignCountValue");
+  //     // #1 From an empty list.
+  //     which_lib::list<long> list{ 1, 2, 3, 4, 5 };
+
+  //     EXPECT_EQ( list.size(), 5 );
+
+  //     // Test assign with a count smaller than the original list size.
+  //     long value{-4};
+  //     list.assign( 3, value );
+  //     EXPECT_EQ( list.size(), 3 );
+  //     // Capacity should be the same.
+  //     // EXPECT_EQ( list.capacity(), original_cap );
+  //     // Verify the elements.
+  //     for ( auto i{0u} ; i < list.size() ; ++i )
+  //         EXPECT_EQ( value, list[i] );
+
+  //     // Test assign with a count GREATER than the original list size.
+  //     long new_value{42};
+  //     list.assign( 10, new_value );
+  //     EXPECT_EQ( list.size(), 10 );
+  //     EXPECT_GE( list.capacity(), original_cap );
+  //     // Verify the elements.
+  //     for ( auto i{0u} ; i < list.size() ; ++i )
+  //         EXPECT_EQ( new_value, list[i] );
+  // }
+
+  {
+    BEGIN_TEST(tm, "OperatorEqual", "OperatorEqual");
+    // #1 From an empty list.
+    which_lib::list<int> list{ 1, 2, 3, 4, 5 };
+    which_lib::list<int> list2{ 1, 2, 3, 4, 5 };
+    which_lib::list<int> list3{ 1, 2, 8, 4, 5 };
+    which_lib::list<int> list4{ 8, 4, 5 };
+
+    EXPECT_EQ(list, list2);
+    EXPECT_TRUE(not(list == list3));
+    EXPECT_TRUE(not(list == list4));
+  }
+
+  {
+    BEGIN_TEST(tm, "OperatorDifferent", "OperatorDifferent");
+    // #1 From an empty list.
+    which_lib::list<int> list{ 1, 2, 3, 4, 5 };
+    which_lib::list<int> list2{ 1, 2, 3, 4, 5 };
+    which_lib::list<int> list3{ 1, 2, 8, 4, 5 };
+    which_lib::list<int> list4{ 8, 4, 5 };
+
+    EXPECT_TRUE(not(list != list2));
+    EXPECT_NE(list, list3);
+    EXPECT_NE(list, list4);
+  }
+
+  {
+    BEGIN_TEST(tm, "InsertSingleValueAtPosition", "InsertSingleValueAtPosition");
+    // #1 From an empty list.
+    which_lib::list<int> list{ 1, 2, 4, 5, 6 };
+
+    // Insert at front
+    list.insert(list.begin(), 0);
+    EXPECT_EQ(list, (which_lib::list<int>{ 0, 1, 2, 4, 5, 6 }));
+
+    // Insert in the middle
+    list.insert(std::next(list.begin(), 3), 3);
+    EXPECT_EQ(list, (which_lib::list<int>{ 0, 1, 2, 3, 4, 5, 6 }));
+
+    // Insert at the end
+    list.insert(list.end(), 7);
+    EXPECT_EQ(list, (which_lib::list<int>{ 0, 1, 2, 3, 4, 5, 6, 7 }));
+  }
+
+  {
+    BEGIN_TEST(tm, "InsertRange", "InsertRange");
+    // Aux arrays.
+    which_lib::list<int> list1{ 1, 2, 3, 4, 5 };
+    which_lib::list<int> list2{ 1, 2, 3, 4, 5 };
+    which_lib::list<int> source{ 6, 7, 8, 9, 10 };
+
+    // Inset at the beginning.
+    list1.insert(list1.begin(), source.begin(), source.end());
+    EXPECT_EQ(list1, (which_lib::list<int>{ 6, 7, 8, 9, 10, 1, 2, 3, 4, 5 }));
+
+    // In the middle
+    list1 = list2;
+    list1.insert(std::next(list1.begin(), 2), source.begin(), source.end());
+
+    EXPECT_EQ(list1, (which_lib::list<int>{ 1, 2, 6, 7, 8, 9, 10, 3, 4, 5 }));
+
+    // At the end
+    list1 = list2;
+    list1.insert(list1.end(), source.begin(), source.end());
+    EXPECT_EQ(list1, (which_lib::list<int>{ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 }));
+
+    //Comentario do professor
+    // // Outside
+    // list1 = list2;
+    // list1.insert( std::next( list1.end(), 2 ) , source.begin(), source.end()
+    // ); EXPECT_EQ( list1 , ( which_lib::list<int>{ 1, 2, 3, 4, 5 } ) );
+    //Fim 
+  }
 
 //  {
 //    BEGIN_TEST(tm, "InsertInitializarList", "InsertInitializarList");
@@ -629,158 +629,158 @@ int main() {
   tm.summary();
 
   //=== TESTING ITERATOR METHODS
-//  TestManager tm2{ "Iterator Test Suite" };
-//
-//  {
-//    BEGIN_TEST(tm2, "begin", "list.begin()");
-//
-//    which_lib::list<int> list{ 1, 2, 4, 5, 6 };
-//    which_lib::list<int>::iterator it = list.begin();
-//    EXPECT_EQ(1, *it);
-//
-//    auto list2 = list;
-//    it = list2.begin();
-//    EXPECT_EQ(1, *it);
-//
-//    auto list3 = list;
-//    it = list3.begin();
-//    EXPECT_EQ(1, *it);
-//
-//    // which_lib::list<int> vec4 =  { 1, 2, 4, 5, 6 };
-//    which_lib::list<int> list4 = { 10, 11, 12, 13, 14 };
-//    it = list4.begin();
-//    EXPECT_EQ(10, *it);
-//  }
-//
-//  {
-//    BEGIN_TEST(tm2, "cbegin", "list.cbegin()");
-//
-//    which_lib::list<int> list{ 1, 2, 4, 5, 6 };
-//    which_lib::list<int>::const_iterator cit = list.cbegin();
-//    EXPECT_EQ(1, *cit);
-//
-//    auto list2 = list;
-//    cit = list2.cbegin();
-//    EXPECT_EQ(1, *cit);
-//
-//    auto list3 = list;
-//    cit = list3.cbegin();
-//    EXPECT_EQ(1, *cit);
-//
-//    which_lib::list<int> list4 = { 10, 11, 12, 13, 14 };
-//    cit = list4.cbegin();
-//    EXPECT_EQ(10, *cit);
-//  }
-//
-//  {
-//    BEGIN_TEST(tm2, "end", "list.end()");
-//
-//    which_lib::list<int> list{ 1, 2, 4, 5, 6 };
-//    which_lib::list<int>::iterator it = std::next(list.begin(), 5);
-//    EXPECT_EQ(it, list.end());
-//
-//    auto list2 = list;
-//    it = std::next(list2.begin(), 5);
-//    EXPECT_EQ(it, list2.end());
-//
-//    auto list3 = list;
-//    it = std::next(list3.begin(), 5);
-//    EXPECT_EQ(it, list3.end());
-//
-//    // which_lib::list<int> vec4 =  { 1, 2, 4, 5, 6 };
-//    which_lib::list<int> list4 = { 10, 11, 12, 13, 14 };
-//    it = std::next(list4.begin(), 5);
-//    EXPECT_EQ(it, list4.end());
-//  }
-//
-//  {
-//    BEGIN_TEST(tm2, "cend", "list.cend()");
-//
-//    which_lib::list<int> list{ 1, 2, 3, 4, 5 };
-//    which_lib::list<int>::const_iterator it = std::next(list.cbegin(), 5);
-//    EXPECT_EQ(it, list.cend());
-//
-//    auto list2 = list;
-//    it = std::next(list2.cbegin(), 5);
-//    EXPECT_EQ(it, list2.cend());
-//
-//    auto list3 = list;
-//    it = std::next(list3.cbegin(), 5);
-//    EXPECT_EQ(it, list3.cend());
-//
-//    which_lib::list<int> list4 = { 10, 11, 12, 13, 14 };
-//    it = std::next(list4.cbegin(), 5);
-//    EXPECT_EQ(it, list4.cend());
-//  }
-//
-//  {
-//    BEGIN_TEST(tm2, "operator++()", "Preincrement, ++it");
-//
-//    which_lib::list<int> list{ 1, 2, 3, 4, 5 };
-//    int expected[]{ 1, 2, 3, 4, 5 };
-//
-//    auto it = list.begin();
-//    for (const auto& e : expected) {
-//      EXPECT_EQ(*it, e);
-//      ++it;
-//    }
-//  }
-//
-//  {
-//    BEGIN_TEST(tm2, "operator++(int)", "Postincrement, it++");
-//
-//    which_lib::list<int> list{ 1, 2, 3, 4, 5 };
-//    int expected[]{ 1, 2, 3, 4, 5 };
-//
-//    auto it = list.begin();
-//    for (const auto& e : expected) {
-//      EXPECT_EQ(*it, e);
-//      it++;
-//    }
-//  }
-//
-//  {
-//    BEGIN_TEST(tm2, "operator--()", "Preincrement, --it");
-//
-//    which_lib::list<int> list{ 1, 2, 3, 4, 5 };
-//    int expected[]{ 5, 4, 3, 2, 1 };
-//
-//    auto it = list.end();
-//    for (const auto& e : expected) {
-//      --it;
-//      EXPECT_EQ(*it, e);
-//    }
-//  }
-//
-//  {
-//    BEGIN_TEST(tm2, "operator--(int)", "Postincrement, it--");
-//
-//    which_lib::list<int> list{ 1, 2, 3, 4, 5 };
-//    int expected[]{ 5, 4, 3, 2, 1 };
-//
-//    auto it = list.end();
-//    for (const auto& e : expected) {
-//      it--;
-//      EXPECT_EQ(*it, e);
-//    }
-//  }
-//
-//  {
-//    BEGIN_TEST(tm2, "operator*()", " x = *it1");
-//
-//    which_lib::list<int> list{ 1, 2, 3, 4, 5, 6 };
-//
-//    auto it = list.begin();
-//    int i{ 1 };
-//    while (it != list.end())
-//      EXPECT_EQ(*it++, i++);
-//  }
-//
-//  std::cout << std::endl;
-//  tm2.summary();
-//
-//  //=== TESTING UTILITY METHODS
-//
+  TestManager tm2{ "Iterator Test Suite" };
+
+  {
+    BEGIN_TEST(tm2, "begin", "list.begin()");
+
+    which_lib::list<int> list{ 1, 2, 4, 5, 6 };
+    which_lib::list<int>::iterator it = list.begin();
+    EXPECT_EQ(1, *it);
+
+    auto list2 = list;
+    it = list2.begin();
+    EXPECT_EQ(1, *it);
+
+    auto list3 = list;
+    it = list3.begin();
+    EXPECT_EQ(1, *it);
+
+    // which_lib::list<int> vec4 =  { 1, 2, 4, 5, 6 };
+    which_lib::list<int> list4 = { 10, 11, 12, 13, 14 };
+    it = list4.begin();
+    EXPECT_EQ(10, *it);
+  }
+
+  {
+    BEGIN_TEST(tm2, "cbegin", "list.cbegin()");
+
+    which_lib::list<int> list{ 1, 2, 4, 5, 6 };
+    which_lib::list<int>::const_iterator cit = list.cbegin();
+    EXPECT_EQ(1, *cit);
+
+    auto list2 = list;
+    cit = list2.cbegin();
+    EXPECT_EQ(1, *cit);
+
+    auto list3 = list;
+    cit = list3.cbegin();
+    EXPECT_EQ(1, *cit);
+
+    which_lib::list<int> list4 = { 10, 11, 12, 13, 14 };
+    cit = list4.cbegin();
+    EXPECT_EQ(10, *cit);
+  }
+
+  {
+    BEGIN_TEST(tm2, "end", "list.end()");
+
+    which_lib::list<int> list{ 1, 2, 4, 5, 6 };
+    which_lib::list<int>::iterator it = std::next(list.begin(), 5);
+    EXPECT_EQ(it, list.end());
+
+    auto list2 = list;
+    it = std::next(list2.begin(), 5);
+    EXPECT_EQ(it, list2.end());
+
+    auto list3 = list;
+    it = std::next(list3.begin(), 5);
+    EXPECT_EQ(it, list3.end());
+
+    // which_lib::list<int> vec4 =  { 1, 2, 4, 5, 6 };
+    which_lib::list<int> list4 = { 10, 11, 12, 13, 14 };
+    it = std::next(list4.begin(), 5);
+    EXPECT_EQ(it, list4.end());
+  }
+
+  {
+    BEGIN_TEST(tm2, "cend", "list.cend()");
+
+    which_lib::list<int> list{ 1, 2, 3, 4, 5 };
+    which_lib::list<int>::const_iterator it = std::next(list.cbegin(), 5);
+    EXPECT_EQ(it, list.cend());
+
+    auto list2 = list;
+    it = std::next(list2.cbegin(), 5);
+    EXPECT_EQ(it, list2.cend());
+
+    auto list3 = list;
+    it = std::next(list3.cbegin(), 5);
+    EXPECT_EQ(it, list3.cend());
+
+    which_lib::list<int> list4 = { 10, 11, 12, 13, 14 };
+    it = std::next(list4.cbegin(), 5);
+    EXPECT_EQ(it, list4.cend());
+  }
+
+  {
+    BEGIN_TEST(tm2, "operator++()", "Preincrement, ++it");
+
+    which_lib::list<int> list{ 1, 2, 3, 4, 5 };
+    int expected[]{ 1, 2, 3, 4, 5 };
+
+    auto it = list.begin();
+    for (const auto& e : expected) {
+      EXPECT_EQ(*it, e);
+      ++it;
+    }
+  }
+
+  {
+    BEGIN_TEST(tm2, "operator++(int)", "Postincrement, it++");
+
+    which_lib::list<int> list{ 1, 2, 3, 4, 5 };
+    int expected[]{ 1, 2, 3, 4, 5 };
+
+    auto it = list.begin();
+    for (const auto& e : expected) {
+      EXPECT_EQ(*it, e);
+      it++;
+    }
+  }
+
+  {
+    BEGIN_TEST(tm2, "operator--()", "Preincrement, --it");
+
+    which_lib::list<int> list{ 1, 2, 3, 4, 5 };
+    int expected[]{ 5, 4, 3, 2, 1 };
+
+    auto it = list.end();
+    for (const auto& e : expected) {
+      --it;
+      EXPECT_EQ(*it, e);
+    }
+  }
+
+  {
+    BEGIN_TEST(tm2, "operator--(int)", "Postincrement, it--");
+
+    which_lib::list<int> list{ 1, 2, 3, 4, 5 };
+    int expected[]{ 5, 4, 3, 2, 1 };
+
+    auto it = list.end();
+    for (const auto& e : expected) {
+      it--;
+      EXPECT_EQ(*it, e);
+    }
+  }
+
+  {
+    BEGIN_TEST(tm2, "operator*()", " x = *it1");
+
+    which_lib::list<int> list{ 1, 2, 3, 4, 5, 6 };
+
+    auto it = list.begin();
+    int i{ 1 };
+    while (it != list.end())
+      EXPECT_EQ(*it++, i++);
+  }
+
+  std::cout << std::endl;
+  tm2.summary();
+
+  //=== TESTING UTILITY METHODS
+
 //  TestManager tm3{ "Utility Operations Test Suite" };
 //
 //  {
