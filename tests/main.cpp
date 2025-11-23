@@ -23,6 +23,7 @@ std::ostream& operator<<(std::ostream& os, const which_lib::list<T>& L) {
 
 int main() {
   //=== TESTING BASIC OPERATIONS METHODS
+  //OKAY
   TestManager tm{ "Basic Operations Test Suite" };
   {
     BEGIN_TEST(tm, "DefaultConstructor", "default constructor");
@@ -32,7 +33,7 @@ int main() {
     EXPECT_EQ(list.size(), 0);
     EXPECT_TRUE(list.empty());
   }
-
+  //OKAY
   {
     BEGIN_TEST(tm, "ConstructorSize", "Constructor size");
 
@@ -41,7 +42,7 @@ int main() {
     EXPECT_EQ(list.size(), 10);
     EXPECT_FALSE(list.empty());
   }
-
+  //OKAY
   {
     BEGIN_TEST(tm, "ListContructor", "initializer list constructor.");
 
@@ -53,54 +54,55 @@ int main() {
     for (auto it = list.cbegin(); it != list.cend(); ++i)
       EXPECT_EQ(i + 1, *it++);
   }
+  //OKAY
+  {
+    BEGIN_TEST(tm, "RangeConstructor", "checking constructors with a range of values");
+    // Range = the entire list.
+    which_lib::list<int> list{ 1, 2, 3, 4, 5 };
+    which_lib::list<int> list2(list.begin(), list.end());
 
-//  {
-//    BEGIN_TEST(tm, "RangeConstructor", "checking constructors with a range of values");
-//    // Range = the entire list.
-//    which_lib::list<int> list{ 1, 2, 3, 4, 5 };
-//    which_lib::list<int> list2(list.begin(), list.end());
-//
-//    EXPECT_EQ(list2.size(), 5);
-//    EXPECT_FALSE(list.empty());
-//
-//    // recover elements to test
-//    auto i{ 1 };
-//    for (auto e : list2)
-//      EXPECT_EQ(e, i++);
-//
-//    // Copy only part of the original range.
-//    which_lib::list<int> list3(std::next(list.begin(), 1), std::next(list.begin(), 3));
-//    EXPECT_EQ(list3.size(), 2);
-//    EXPECT_FALSE(list3.empty());
-//
-//    auto it2 = std::next(list.begin(), 1);
-//    for (auto it = list3.begin(); it != list3.end(); ++it, ++it2)
-//      EXPECT_EQ(*it, *it2);
-//  }
-//
-//  {
-//    BEGIN_TEST(tm, "CopyConstructor", "constructor copy values of another list.");
-//    // Range = the entire list.
-//    which_lib::list<int> list{ 1, 2, 3, 4, 5 };
-//    which_lib::list<int> list2(list);
-//
-//    EXPECT_EQ(list2.size(), 5);
-//    EXPECT_FALSE(list2.empty());
-//
-//    // recover elements to test.
-//
-//    auto i{ 1 };
-//    for (auto e : list2)
-//      EXPECT_EQ(e, i++);
-//
-//    // Changing seq (the original)...
-//    auto it = std::next(list.begin(), 2);
-//    *it = 10;
-//    // ... should not alter the copy.
-//    i = 1;
-//    for (auto e : list2)
-//      EXPECT_EQ(e, i++);
-//  }
+    EXPECT_EQ(list2.size(), 5);
+    EXPECT_FALSE(list.empty());
+
+    // recover elements to test
+    auto i{ 1 };
+    for (auto e : list2)
+      EXPECT_EQ(e, i++);
+
+    // Copy only part of the original range.
+    which_lib::list<int> list3(std::next(list.begin(), 1), std::next(list.begin(), 3));
+    EXPECT_EQ(list3.size(), 2);
+    EXPECT_FALSE(list3.empty());
+
+    auto it2 = std::next(list.begin(), 1);
+    for (auto it = list3.begin(); it != list3.end(); ++it, ++it2)
+      EXPECT_EQ(*it, *it2);
+  }
+
+  //OKAY
+  {
+    BEGIN_TEST(tm, "CopyConstructor", "constructor copy values of another list.");
+    // Range = the entire list.
+    which_lib::list<int> list{ 1, 2, 3, 4, 5 };
+    which_lib::list<int> list2(list);
+
+    EXPECT_EQ(list2.size(), 5);
+    EXPECT_FALSE(list2.empty());
+
+    // recover elements to test.
+
+    auto i{ 1 };
+    for (auto e : list2)
+      EXPECT_EQ(e, i++);
+
+    // Changing seq (the original)...
+    auto it = std::next(list.begin(), 2);
+    *it = 10;
+    // ... should not alter the copy.
+    i = 1;
+    for (auto e : list2)
+      EXPECT_EQ(e, i++);
+  }
 #ifdef MOVE_SYNTAX_IMPLEMENTED
 
   // {
@@ -118,51 +120,52 @@ int main() {
   // }
 #endif
 
-//  {
-//    BEGIN_TEST(tm, "AssignOperator", "ASSIGN OPERATOR");
-//    // Range = the entire list.
-//    which_lib::list<int> list{ 1, 2, 3, 4, 5 };
-//    which_lib::list<int> list2;
-//
-//    list2 = list;
-//    EXPECT_EQ(list2.size(), 5);
-//    EXPECT_FALSE(list2.empty());
-//
-//    // recover elements to test.
-//    auto i{ 1 };
-//    for (auto e : list2)
-//      EXPECT_EQ(e, i++);
-//    ;
-//  }
-//
-//  {
-//    BEGIN_TEST(tm, "AssignMethodRange", "AssignMethodRange");
-//    which_lib::list<int> list1{ 1, 2, 3, 4, 5 };
-//
-//    // Testing assign in empty list
-//    which_lib::list<int> list2;
-//    list2.assign(list1.begin(), list1.end());
-//    EXPECT_EQ(list1.size(), list2.size());
-//    EXPECT_EQ(list1, list2);
-//
-//    // Testing assign in list with same size
-//    which_lib::list<int> list3{ 5, 4, 6, 2, 1 };
-//    list1.assign(list3.begin(), list3.end());
-//    EXPECT_EQ(list1.size(), list3.size());
-//    EXPECT_EQ(list1, list3);
-//
-//    // Testing assign in list with different size
-//    which_lib::list<int> list4{ 5, 3, 4 };
-//    list4.assign(list1.begin(), list1.end());
-//    EXPECT_EQ(list1.size(), list4.size());
-//    EXPECT_EQ(list1, list4);
-//
-//    // Testing assign in two empty lists
-//    which_lib::list<int> list5, list6;
-//    list5.assign(list6.begin(), list6.end());
-//    EXPECT_EQ(list1.size(), list4.size());
-//    EXPECT_EQ(list5, list6);
-//  }
+  //OKAY
+  {
+    BEGIN_TEST(tm, "AssignOperator", "ASSIGN OPERATOR");
+    // Range = the entire list.
+    which_lib::list<int> list{ 1, 2, 3, 4, 5 };
+    which_lib::list<int> list2;
+
+    list2 = list;
+    EXPECT_EQ(list2.size(), 5);
+    EXPECT_FALSE(list2.empty());
+
+    // recover elements to test.
+    auto i{ 1 };
+    for (auto e : list2)
+      EXPECT_EQ(e, i++);
+    ;
+  }
+
+  {
+    BEGIN_TEST(tm, "AssignMethodRange", "AssignMethodRange");
+    which_lib::list<int> list1{ 1, 2, 3, 4, 5 };
+
+    // Testing assign in empty list
+    which_lib::list<int> list2;
+    list2.assign(list1.begin(), list1.end());
+    EXPECT_EQ(list1.size(), list2.size());
+    EXPECT_EQ(list1, list2);
+
+    // Testing assign in list with same size
+    which_lib::list<int> list3{ 5, 4, 6, 2, 1 };
+    list1.assign(list3.begin(), list3.end());
+    EXPECT_EQ(list1.size(), list3.size());
+    EXPECT_EQ(list1, list3);
+
+    // Testing assign in list with different size
+    which_lib::list<int> list4{ 5, 3, 4 };
+    list4.assign(list1.begin(), list1.end());
+    EXPECT_EQ(list1.size(), list4.size());
+    EXPECT_EQ(list1, list4);
+
+    // Testing assign in two empty lists
+    which_lib::list<int> list5, list6;
+    list5.assign(list6.begin(), list6.end());
+    EXPECT_EQ(list1.size(), list4.size());
+    EXPECT_EQ(list5, list6);
+  }
 //
 //  {
 //    BEGIN_TEST(tm, "AssignMethodInitializerList", "AssignMethodInitializerList");
