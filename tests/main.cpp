@@ -781,69 +781,69 @@ int main() {
 
   //=== TESTING UTILITY METHODS
 
-//  TestManager tm3{ "Utility Operations Test Suite" };
-//
-//  {
-//    BEGIN_TEST(tm3, "Merge 1", "merging two interwoven regular sorted lists.");
-//    which_lib::list<int> list_a{ 0, 1, 3, 5, 7, 9 };              // List A
-//    which_lib::list<int> list_b{ 2, 4, 6, 8 };                    // List B
-//    which_lib::list<int> list_r{ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };  // List Result
-//
-//    list_a.merge(list_b);         // Merger B into A.
-//    EXPECT_EQ(list_r, list_a);    // List A must be equal to list Result.
-//    EXPECT_TRUE(list_b.empty());  // List B must be empty (all nodes moved to A).
-//  }
-//  {
-//    BEGIN_TEST(tm3, "Merge 2", "merging two sequential regular sorted lists.");
-//    which_lib::list<int> list_a{ 0, 1, 2, 3, 4, 5 };              // List A
-//    which_lib::list<int> list_b{ 6, 7, 8, 9 };                    // List B
-//    which_lib::list<int> list_r{ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };  // List Result
-//
-//    list_a.merge(list_b);         // Merger B into A.
-//    EXPECT_EQ(list_r, list_a);    // List A must be equal to list Result.
-//    EXPECT_TRUE(list_b.empty());  // List B must be empty (all nodes moved to A).
-//  }
-//  {
-//    BEGIN_TEST(tm3, "Merge 3", "merging two sequential (inverse) regular sorted lists.");
-//    which_lib::list<int> list_a{ 4, 5, 6, 7, 8, 9 };              // List A
-//    which_lib::list<int> list_b{ 0, 1, 2, 3 };                    // List B
-//    which_lib::list<int> list_r{ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };  // List Result
-//
-//    list_a.merge(list_b);         // Merger B into A.
-//    EXPECT_EQ(list_r, list_a);    // List A must be equal to list Result.
-//    EXPECT_TRUE(list_b.empty());  // List B must be empty (all nodes moved to A).
-//  }
-//  {
-//    BEGIN_TEST(tm3, "Merge 4", "merging an empty list into a sorted list.");
-//    which_lib::list<int> list_a;                // List A
-//    which_lib::list<int> list_b{ 0, 1, 2, 3 };  // List B
-//    which_lib::list<int> list_r{ 0, 1, 2, 3 };  // List Result
-//
-//    list_a.merge(list_b);         // Merger B into A.
-//    EXPECT_EQ(list_r, list_a);    // List A must be equal to list Result.
-//    EXPECT_TRUE(list_b.empty());  // List B must be empty (all nodes moved to A).
-//  }
-//  {
-//    BEGIN_TEST(tm3, "Merge 5", "merging a sorted list into an empty list.");
-//    which_lib::list<int> list_a;                // List A
-//    which_lib::list<int> list_b{ 0, 1, 2, 3 };  // List B
-//    which_lib::list<int> list_r{ 0, 1, 2, 3 };  // List Result
-//
-//    list_a.merge(list_b);         // Merger B into A.
-//    EXPECT_EQ(list_r, list_a);    // List A must be equal to list Result.
-//    EXPECT_TRUE(list_b.empty());  // List B must be empty (all nodes moved to A).
-//  }
-//  {
-//    BEGIN_TEST(tm3, "Merge 6", "merging sorted list with same value.");
-//    which_lib::list<int> list_a{ 1, 1, 1 };              // List A
-//    which_lib::list<int> list_b{ 1, 1, 1, 1 };           // List B
-//    which_lib::list<int> list_r{ 1, 1, 1, 1, 1, 1, 1 };  // List Result
-//
-//    list_a.merge(list_b);         // Merger B into A.
-//    EXPECT_EQ(list_r, list_a);    // List A must be equal to list Result.
-//    EXPECT_TRUE(list_b.empty());  // List B must be empty (all nodes moved to A).
-//  }
-//
+  TestManager tm3{ "Utility Operations Test Suite" };
+
+  {
+    BEGIN_TEST(tm3, "Merge 1", "merging two interwoven regular sorted lists.");
+    which_lib::list<int> list_a{ 0, 1, 3, 5, 7, 9 };              // List A
+    which_lib::list<int> list_b{ 2, 4, 6, 8 };                    // List B
+    which_lib::list<int> list_r{ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };  // List Result
+
+    list_a.merge(list_b);         // Merger B into A.
+    EXPECT_EQ(list_r, list_a);    // List A must be equal to list Result.
+    EXPECT_TRUE(list_b.empty());  // List B must be empty (all nodes moved to A).
+  }
+  {
+    BEGIN_TEST(tm3, "Merge 2", "merging two sequential regular sorted lists.");
+    which_lib::list<int> list_a{ 0, 1, 2, 3, 4, 5 };              // List A
+    which_lib::list<int> list_b{ 6, 7, 8, 9 };                    // List B
+    which_lib::list<int> list_r{ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };  // List Result
+
+    list_a.merge(list_b);         // Merger B into A.
+    EXPECT_EQ(list_r, list_a);    // List A must be equal to list Result.
+    EXPECT_TRUE(list_b.empty());  // List B must be empty (all nodes moved to A).
+  }
+  {
+    BEGIN_TEST(tm3, "Merge 3", "merging two sequential (inverse) regular sorted lists.");
+    which_lib::list<int> list_a{ 4, 5, 6, 7, 8, 9 };              // List A
+    which_lib::list<int> list_b{ 0, 1, 2, 3 };                    // List B
+    which_lib::list<int> list_r{ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };  // List Result
+
+    list_a.merge(list_b);         // Merger B into A.
+    EXPECT_EQ(list_r, list_a);    // List A must be equal to list Result.
+    EXPECT_TRUE(list_b.empty());  // List B must be empty (all nodes moved to A).
+  }
+  {
+    BEGIN_TEST(tm3, "Merge 4", "merging an empty list into a sorted list.");
+    which_lib::list<int> list_a;                // List A
+    which_lib::list<int> list_b{ 0, 1, 2, 3 };  // List B
+    which_lib::list<int> list_r{ 0, 1, 2, 3 };  // List Result
+
+    list_a.merge(list_b);         // Merger B into A.
+    EXPECT_EQ(list_r, list_a);    // List A must be equal to list Result.
+    EXPECT_TRUE(list_b.empty());  // List B must be empty (all nodes moved to A).
+  }
+  {
+    BEGIN_TEST(tm3, "Merge 5", "merging a sorted list into an empty list.");
+    which_lib::list<int> list_a;                // List A
+    which_lib::list<int> list_b{ 0, 1, 2, 3 };  // List B
+    which_lib::list<int> list_r{ 0, 1, 2, 3 };  // List Result
+
+    list_a.merge(list_b);         // Merger B into A.
+    EXPECT_EQ(list_r, list_a);    // List A must be equal to list Result.
+    EXPECT_TRUE(list_b.empty());  // List B must be empty (all nodes moved to A).
+  }
+  {
+    BEGIN_TEST(tm3, "Merge 6", "merging sorted list with same value.");
+    which_lib::list<int> list_a{ 1, 1, 1 };              // List A
+    which_lib::list<int> list_b{ 1, 1, 1, 1 };           // List B
+    which_lib::list<int> list_r{ 1, 1, 1, 1, 1, 1, 1 };  // List Result
+
+    list_a.merge(list_b);         // Merger B into A.
+    EXPECT_EQ(list_r, list_a);    // List A must be equal to list Result.
+    EXPECT_TRUE(list_b.empty());  // List B must be empty (all nodes moved to A).
+  }
+
 //  {
 //    BEGIN_TEST(tm3, "Splice 1", "splicing at the beginning.");
 //    which_lib::list<int> list_a{ 1, 2, 3, 4, 5 };              // List B
@@ -1066,9 +1066,9 @@ int main() {
 //    };
 //    EXPECT_EQ(list_r2, list_a);  // List A must be equal to list Result.
 //  }
-//
-//  std::cout << std::endl;
-//  tm3.summary();
+
+  std::cout << std::endl;
+  tm3.summary();
 
   return 0;
 }

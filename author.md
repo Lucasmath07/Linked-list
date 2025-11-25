@@ -53,7 +53,7 @@ Preencha os dados abaixo para identificar a autoria do trabalho.
 - [X] `erase(range)` (3 credits)
 
 **Utility methods (40 credits)**
-- [ ] `merge(other)` (8 credits)
+- [X] `merge(other)` (8 credits)
 - [ ] `splice(pos,other)` (8 credits)
 - [ ] `reverse()` (8 credits)
 - [ ] `unique()` (8 credits)
@@ -63,8 +63,8 @@ Preencha os dados abaixo para identificar a autoria do trabalho.
 
 **Special members (3 credits)**
 - [X] Regular constructor (1 credits)
-- [ ] Copy constructor (1 credits)
-- [ ] Assignment operator (1 credits)
+- [X] Copy constructor (1 credits)
+- [X] Assignment operator (1 credits)
 
 **Navigation methods (7 credits)**
 - [X] increment operator `++it` and `it++` (2 credits)

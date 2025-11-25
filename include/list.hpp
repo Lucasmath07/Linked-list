@@ -751,7 +751,40 @@ public:
    }
 
   //=== [V] UTILITY METHODS
-  void merge(list& other) {}
+
+  /**
+   * @brief Esse metodo pega duas listas duplamente encadeadas ordenadas, e devolte um lista encadeada com os elementos das duas listas
+   * 
+   * @param other listas encadeada que foi passada como parametro
+   */
+  void merge(list& other) {
+
+    Node* Inicio = m_head->next;      
+    Node* SeInicio = other.m_head->next; 
+    
+    while (SeInicio != other.m_tail) {
+        if (Inicio == m_tail || SeInicio->data < Inicio->data) {
+            
+            Node* next_other = SeInicio->next;
+            
+            SeInicio->prev->next = SeInicio->next;
+            SeInicio->next->prev = SeInicio->prev;
+            
+            SeInicio->prev = Inicio->prev;
+            SeInicio->next = Inicio;
+            Inicio->prev->next = SeInicio;
+            Inicio->prev = SeInicio;
+            
+            SeInicio = next_other;
+        } else {
+            Inicio = Inicio->next;
+        }
+    }
+    
+    m_len += other.m_len;
+    other.clear();
+
+  }
   void splice(const_iterator pos, list& other) {}
   void reverse() {}
   void unique() {}
