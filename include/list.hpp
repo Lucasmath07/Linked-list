@@ -644,14 +644,111 @@ public:
 
   return iterator(nn);
  }
-  template <typename InItr>
-  iterator insert(iterator pos_, InItr first_, InItr last_) { /* TODO */
-    return iterator{};
-  }
-  iterator insert(iterator cpos_, std::initializer_list<T> ilist_) { /* TODO */ return iterator{}; }
 
-  iterator erase(iterator it_) { /* TODO */ return iterator{}; }
-  iterator erase(iterator start, iterator end) { /* TODO */ return iterator{}; }
+ /**
+  * @brief Inserir um intervalo de elementos antes do iterator pos_
+  * 
+  * @param pos_ posição de inseração do intervalo
+  * @param first_ ponteiro para o primeiro elemento do intervalo passado como parametro
+  * @param last_ ponteiro para a posição após o ultimo elemento do intervalo passado (intervalo fechado aberto)
+  * @return iterator o iterator para o ultimo elemento inserido
+  */
+  template <typename InItr>
+  iterator insert(iterator pos_, InItr first_, InItr last_) {
+
+    auto runner = first_;
+
+    Node* retorno;
+
+    while(runner != last_){
+
+      Node* nn = new Node(*runner);
+      
+      retorno = nn;
+
+      Node* temp = before_idx(pos_);
+
+      nn->next = temp;
+      nn->prev = temp->prev;
+
+      temp->prev->next = nn;
+      temp->prev = nn;
+
+      ++runner;
+    }
+
+    m_len += std::distance(first_, last_);
+
+    return iterator(retorno);
+  }
+
+  /**
+   * @brief Esse metodo inserir os elementos da lista passada na lista encadeada, na posição antes do cpos_ passado como parametro da função
+   * 
+   * @param cpos_ posição onde os elementos seram inseridos
+   * @param ilist_ lista com elementos para a inserção
+   * @return iterator para o ultimo nó inserido na inserção
+   */
+  iterator insert(iterator cpos_, std::initializer_list<T> ilist_) { 
+  
+    iterator retorno = insert(cpos_, ilist_.begin(), ilist_.end());
+
+    return iterator(retorno); 
+  }
+
+
+  /**
+   * @brief Remover o nó da lista encadeada passado como iterator
+   * 
+   * @param it_ iterator apontado para o nó que deve ser removido
+   * @return iterator para o elemento que esta na posição do it_, depois da remoção
+   */
+  iterator erase(iterator it_) {
+
+    Node* todelete = before_idx(it_);
+
+    Node* tempanterior = todelete->prev;
+    Node* tempfrente = todelete->next;
+    
+    tempanterior->next = tempfrente;
+    tempfrente->prev = tempanterior;
+
+    delete todelete;
+
+    --m_len;
+
+    return iterator(tempfrente); 
+  }
+
+  /**
+   * @brief Remover um interalor de valores da lista duplamente encadeada
+   * 
+   * @param start inicio da remoção
+   * @param end aṕos o fim da remoção
+   * @return iterator apontado para o elemento da frente do ultimo excluido
+   */
+  iterator erase(iterator start, iterator end) { 
+    
+    auto runner = start;
+
+    while(runner != end){
+
+      Node* todelete = before_idx(runner);
+
+      Node* tempanterior = todelete->prev;
+      Node* tempfrente = todelete->next;
+      
+      tempanterior->next = tempfrente;
+      tempfrente->prev = tempanterior;
+
+      delete todelete;
+
+      --m_len;
+      ++runner;
+    }
+
+    return iterator(end);
+   }
 
   //=== [V] UTILITY METHODS
   void merge(list& other) {}

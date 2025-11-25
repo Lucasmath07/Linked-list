@@ -47,10 +47,10 @@ Preencha os dados abaixo para identificar a autoria do trabalho.
 
 **Methods that require iterators (19 credits)**
 - [X] `insert(iterator,value)` (4 credits)
-- [ ] `insert(iterator,range)` (4 credits)
-- [ ] `insert(iterator,initializer list)` (4 credits)
-- [ ] `erase(iterator)` (3 credits)
-- [ ] `erase(range)` (3 credits)
+- [X] `insert(iterator,range)` (4 credits)
+- [X] `insert(iterator,initializer list)` (4 credits)
+- [X] `erase(iterator)` (3 credits)
+- [X] `erase(range)` (3 credits)
 
 **Utility methods (40 credits)**
 - [ ] `merge(other)` (8 credits)

@@ -484,48 +484,48 @@ int main() {
     //Fim 
   }
 
-//  {
-//    BEGIN_TEST(tm, "InsertInitializarList", "InsertInitializarList");
-//    // Aux arrays.
-//    which_lib::list<int> list1{ 1, 2, 3, 4, 5 };
-//    which_lib::list<int> list2{ 1, 2, 3, 4, 5 };
-//    which_lib::list<int> source{ 6, 7, 8, 9, 10 };
-//
-//    // Inset at the beginning.
-//    list1.insert(list1.begin(), { 6, 7, 8, 9, 10 });
-//    EXPECT_EQ(list1, (which_lib::list<int>{ 6, 7, 8, 9, 10, 1, 2, 3, 4, 5 }));
-//
-//    // In the middle
-//    list1 = list2;
-//    list1.insert(std::next(list1.begin(), 2), { 6, 7, 8, 9, 10 });
-//    EXPECT_EQ(list1, (which_lib::list<int>{ 1, 2, 6, 7, 8, 9, 10, 3, 4, 5 }));
-//
-//    // At the end
-//    list1 = list2;
-//    list1.insert(list1.end(), { 6, 7, 8, 9, 10 });
-//    EXPECT_EQ(list1, (which_lib::list<int>{ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 }));
-//
-//    //Comentario do professor
-//    // // Outside
-//    // list1 = list2;
-//    // list1.insert( std::next( list1.end(), 2 ) , { 6, 7, 8, 9, 10 } );
-//    // EXPECT_EQ( list1 , ( which_lib::list<int>{ 1, 2, 3, 4, 5 } ) );
-//    //Fim do comentario do professor
-//  }
+  {
+    BEGIN_TEST(tm, "InsertInitializarList", "InsertInitializarList");
+    // Aux arrays.
+    which_lib::list<int> list1{ 1, 2, 3, 4, 5 };
+    which_lib::list<int> list2{ 1, 2, 3, 4, 5 };
+    which_lib::list<int> source{ 6, 7, 8, 9, 10 };
 
-  //Começo do comentario do professor
-  // // {
-  // //     BEGIN_TEST(tm, "AssignCountValue2","AssignCountValue2");
-  // //     // Initial list.
-  // //     which_lib::list<char> list { 'a', 'b', 'c', 'd', 'e' };
+    // Inset at the beginning.
+    list1.insert(list1.begin(), { 6, 7, 8, 9, 10 });
+    EXPECT_EQ(list1, (which_lib::list<int>{ 6, 7, 8, 9, 10, 1, 2, 3, 4, 5 }));
 
-  // //     // assigning count values to which_lib::list, with count < size().
-  // //     list.assign( 3, 'x' );
-  // //     which_lib::list<char> list2 { 'x', 'x', 'x' };
-  // //     //ASSERT_EQ( list , ( which_lib::list<char>{ 'x', 'x', 'x' } ) );
-  // //     EXPECT_EQ( list , list2 );
-  // //     EXPECT_EQ( list.size() , 3 );
-  // //     EXPECT_EQ( list.capacity() , 5 );
+    // In the middle
+    list1 = list2;
+    list1.insert(std::next(list1.begin(), 2), { 6, 7, 8, 9, 10 });
+    EXPECT_EQ(list1, (which_lib::list<int>{ 1, 2, 6, 7, 8, 9, 10, 3, 4, 5 }));
+
+    // At the end
+    list1 = list2;
+    list1.insert(list1.end(), { 6, 7, 8, 9, 10 });
+    EXPECT_EQ(list1, (which_lib::list<int>{ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 }));
+
+    //Comentario do professor
+    // // Outside
+    // list1 = list2;
+    // list1.insert( std::next( list1.end(), 2 ) , { 6, 7, 8, 9, 10 } );
+    // EXPECT_EQ( list1 , ( which_lib::list<int>{ 1, 2, 3, 4, 5 } ) );
+    //Fim do comentario do professor
+  }
+
+  
+   // {
+   //     BEGIN_TEST(tm, "AssignCountValue2","AssignCountValue2");
+   //     // Initial list.
+   //     which_lib::list<char> list { 'a', 'b', 'c', 'd', 'e' };
+
+   //     // assigning count values to which_lib::list, with count < size().
+   //     list.assign( 3, 'x' );
+   //     which_lib::list<char> list2 { 'x', 'x', 'x' };
+   //     //ASSERT_EQ( list , ( which_lib::list<char>{ 'x', 'x', 'x' } ) );
+   //     EXPECT_EQ( list , list2 );
+   //     EXPECT_EQ( list.size() , 3 );
+   //     EXPECT_EQ( list.capacity() , 5 );
 
   // //     // assigning count values to which_lib::list, with count , size().
   // //     list = { 'a', 'b', 'c', 'd', 'e' };
@@ -543,68 +543,68 @@ int main() {
   // //     EXPECT_EQ( list.size() , 8 );
   // //     EXPECT_EQ( list.capacity() , 8 );
   // // }
-  //Final do comentario do professor
-  //Inicio do meu comentario
-  // {
-  //   BEGIN_TEST(tm, "EraseRange", "EraseRange");
-  //   // Initial list.
-  //   which_lib::list<int> list{ 1, 2, 3, 4, 5 };
+  
+  
+   {
+     BEGIN_TEST(tm, "EraseRange", "EraseRange");
+     // Initial list.
+     which_lib::list<int> list{ 1, 2, 3, 4, 5 };
 
-  //   // removing a segment from the beginning.
-  //   auto past_last = list.erase(list.begin(), std::next(list.begin(), 3));
-  //   EXPECT_EQ(list.begin(), past_last);
-  //   EXPECT_EQ(list, (which_lib::list<int>{ 4, 5 }));
-  //   EXPECT_EQ(list.size(), 2);
+     // removing a segment from the beginning.
+     auto past_last = list.erase(list.begin(), std::next(list.begin(), 3));
+     EXPECT_EQ(list.begin(), past_last);
+     EXPECT_EQ(list, (which_lib::list<int>{ 4, 5 }));
+     EXPECT_EQ(list.size(), 2);
 
-  //   // removing at the middle.
-  //   list = { 1, 2, 3, 4, 5 };
-  //   past_last = list.erase(std::next(list.begin(), 1), std::next(list.begin(), 4));
-  //   EXPECT_EQ(std::next(list.begin(), 1), past_last);
-  //   EXPECT_EQ(list, (which_lib::list<int>{ 1, 5 }));
-  //   EXPECT_EQ(list.size(), 2);
+     // removing at the middle.
+     list = { 1, 2, 3, 4, 5 };
+     past_last = list.erase(std::next(list.begin(), 1), std::next(list.begin(), 4));
+     EXPECT_EQ(std::next(list.begin(), 1), past_last);
+     EXPECT_EQ(list, (which_lib::list<int>{ 1, 5 }));
+     EXPECT_EQ(list.size(), 2);
 
-  //   // removing a segment that reached the end.
-  //   list = { 1, 2, 3, 4, 5 };
-  //   past_last = list.erase(std::next(list.begin(), 2), list.end());
-  //   EXPECT_EQ(list.end(), past_last);
+     // removing a segment that reached the end.
+     list = { 1, 2, 3, 4, 5 };
+     past_last = list.erase(std::next(list.begin(), 2), list.end());
+     EXPECT_EQ(list.end(), past_last);
 
-  //   EXPECT_EQ(list, (which_lib::list<int>{ 1, 2 }));
-  //   EXPECT_EQ(list.size(), 2);
-  //   // removing the entire list.
-  //   list = { 1, 2, 3, 4, 5 };
-  //   past_last = list.erase(list.begin(), list.end());
-  //   EXPECT_EQ(list.end(), past_last);
-  //   EXPECT_TRUE(list.empty());
-  // }
+     EXPECT_EQ(list, (which_lib::list<int>{ 1, 2 }));
+     EXPECT_EQ(list.size(), 2);
+     // removing the entire list.
+     list = { 1, 2, 3, 4, 5 };
+     past_last = list.erase(list.begin(), list.end());
+     EXPECT_EQ(list.end(), past_last);
+     EXPECT_TRUE(list.empty());
+   }
 
-  // {
-  //   BEGIN_TEST(tm, "ErasePos", "ErasePos");
-  //   // Initial list.
-  //   which_lib::list<int> list{ 1, 2, 3, 4, 5 };
+   {
+     BEGIN_TEST(tm, "ErasePos", "ErasePos");
+     // Initial list.
+     which_lib::list<int> list{ 1, 2, 3, 4, 5 };
 
-  //   // removing a single element.
-  //   list = { 1, 2, 3, 4, 5 };
-  //   auto past_last = list.erase(list.begin());
-  //   EXPECT_EQ(list, (which_lib::list<int>{ 2, 3, 4, 5 }));
-  //   EXPECT_EQ(list.begin(), past_last);
-  //   EXPECT_EQ(list.size(), 4);
+     // removing a single element.
+     list = { 1, 2, 3, 4, 5 };
+     auto past_last = list.erase(list.begin());
+     EXPECT_EQ(list, (which_lib::list<int>{ 2, 3, 4, 5 }));
+     EXPECT_EQ(list.begin(), past_last);
+     EXPECT_EQ(list.size(), 4);
 
-  //   // removing a single element in the middle.
-  //   list = { 1, 2, 3, 4, 5 };
-  //   past_last = list.erase(std::next(list.begin(), 2));
-  //   EXPECT_EQ(list, (which_lib::list<int>{ 1, 2, 4, 5 }));
+     // removing a single element in the middle.
+     list = { 1, 2, 3, 4, 5 };
+     past_last = list.erase(std::next(list.begin(), 2));
+     EXPECT_EQ(list, (which_lib::list<int>{ 1, 2, 4, 5 }));
 
-  //   std::cout << " \n";
-  //   EXPECT_EQ(std::next(list.begin(), 2), past_last);
-  //   EXPECT_EQ(list.size(), 4);
+     std::cout << " \n";
+     EXPECT_EQ(std::next(list.begin(), 2), past_last);
+     EXPECT_EQ(list.size(), 4);
 
-  //   // removing a single element at the end.
-  //   list = { 1, 2, 3, 4, 5 };
-  //   past_last = list.erase(std::next(list.begin(), list.size() - 1));
-  //   EXPECT_EQ(list, (which_lib::list<int>{ 1, 2, 3, 4 }));
-  //   EXPECT_EQ(list.end(), past_last);
-  //   EXPECT_EQ(list.size(), 4);
-  // }
+     // removing a single element at the end.
+     list = { 1, 2, 3, 4, 5 };
+     past_last = list.erase(std::next(list.begin(), list.size() - 1));
+     EXPECT_EQ(list, (which_lib::list<int>{ 1, 2, 3, 4 }));
+     EXPECT_EQ(list.end(), past_last);
+     EXPECT_EQ(list.size(), 4);
+   }
 
   // {
   //   BEGIN_TEST(tm, "Reverse", "Checking the reverse methos");
