@@ -90,7 +90,7 @@ public:
     using iterator_category = std::bidirectional_iterator_tag;
 
     //atributo do iterator.
-    Node* m_ptr;
+    Node* m_ptr;  
 
     iterator(Node* ptr = nullptr) : m_ptr(ptr) {}
     // We need friendship so the list<T> class may access the private fields of the iterator.
@@ -429,6 +429,7 @@ public:
    */
   iterator begin() { return iterator(m_head->next); }
   const_iterator cbegin() const { return const_iterator(m_head->next); }
+  const_iterator begin() const {return const_iterator(m_head->next);}
 
 
   /**
@@ -438,6 +439,7 @@ public:
    */
   iterator end() { return iterator(m_tail); }
   const_iterator cend() const { return const_iterator(m_tail); }
+  const_iterator end() const { return const_iterator(m_tail); }
 
 
   //=== [III] Capacity/Status
@@ -646,6 +648,23 @@ public:
   return iterator(nn);
  }
 
+ iterator insert(const_iterator pos_, const T& value_) { 
+  
+    Node* nn = new Node(value_);
+    
+    Node* temp = before_idx(pos_);
+
+    nn->next = temp;
+    nn->prev = temp->prev;
+
+    temp->prev->next = nn;
+    temp->prev = nn;
+
+    ++m_len;
+
+  return iterator(nn);
+ }
+
  /**
   * @brief Inserir um intervalo de elementos antes do iterator pos_
   * 
@@ -702,6 +721,23 @@ public:
    * @return iterator para o elemento que esta na posição do it_, depois da remoção
    */
   iterator erase(iterator it_) {
+
+    Node* todelete = before_idx(it_);
+
+    Node* tempanterior = todelete->prev;
+    Node* tempfrente = todelete->next;
+    
+    tempanterior->next = tempfrente;
+    tempfrente->prev = tempanterior;
+
+    delete todelete;
+
+    --m_len;
+
+    return iterator(tempfrente); 
+  }
+
+  iterator erase(const_iterator it_) {
 
     Node* todelete = before_idx(it_);
 
