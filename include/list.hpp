@@ -612,10 +612,11 @@ public:
    * @brief função auxiliar para retorna o nó anterior ao iterator
    * 
    */
-  [[nodiscard]]Node* before_idx(iterator pos){
+   template<typename posicao>
+  [[nodiscard]]Node* before_idx(posicao pos){
 
     Node* runner = m_head->next;
-    while (runner != m_tail and iterator(runner) != pos) {
+    while (runner != m_tail and posicao(runner) != pos) {
         runner = runner->next;
     }
     return runner;
@@ -653,10 +654,10 @@ public:
   * @param last_ ponteiro para a posição após o ultimo elemento do intervalo passado (intervalo fechado aberto)
   * @return iterator o iterator para o ultimo elemento inserido
   */
-  template <typename InItr>
-  iterator insert(iterator pos_, InItr first_, InItr last_) {
+  template <typename InItr, typename iteratorgenelico>
+  iterator insert(iteratorgenelico pos_, InItr first_, InItr last_) {
 
-    auto runner = first_;
+    InItr runner = first_;
 
     Node* retorno;
 
@@ -681,7 +682,6 @@ public:
 
     return iterator(retorno);
   }
-
   /**
    * @brief Esse metodo inserir os elementos da lista passada na lista encadeada, na posição antes do cpos_ passado como parametro da função
    * 
@@ -695,8 +695,6 @@ public:
 
     return iterator(retorno); 
   }
-
-
   /**
    * @brief Remover o nó da lista encadeada passado como iterator
    * 
@@ -785,10 +783,143 @@ public:
     other.clear();
 
   }
-  void splice(const_iterator pos, list& other) {}
-  void reverse() {}
-  void unique() {}
-  void sort() {}
+
+  /**
+   * @brief Esse metodo inserir uma lista encadeada em outra lista encadeada na posição passada do cons_iterator
+   * 
+   * @param pos posição onde o elemento vai ser inserido
+   * @param other lista encadeada que vai ser inserida
+   */
+  void splice(const_iterator pos, list& other) {
+
+    if(other.size() == 0)
+    {
+      return;
+    }
+
+    insert(pos, other.begin(), other.end());
+    other.clear();
+  }
+
+  /**
+   * @brief Esse metodo inverte uma lista encadeada
+   * 
+   */
+  void reverse() {
+
+    Node* current = m_head;
+    
+    while (current != nullptr) {
+        Node* temp = current->next;
+        current->next = current->prev;
+        current->prev = temp;
+        current = temp;
+    }
+    
+    Node* temp_head = m_head;
+    m_head = m_tail;
+    m_tail = temp_head;
+
+  }
+
+  /**
+   * @brief Esse metodo remover os elementos que são duplicados em sequencia.
+   * 
+   */
+  void unique() {
+    if (size() <= 1)
+    {
+      return;
+    } 
+    
+    iterator it = begin();
+    iterator next_it = it;
+    ++next_it;
+    
+    while (next_it != end()) {
+        if (*it == *next_it) {
+            erase(next_it);
+            next_it = it;  
+            ++next_it;     
+
+        } else {
+            ++it;
+            ++next_it;
+        }
+
+    }
+  }
+
+  void Restribuicao() {
+    
+    Node* current = m_head->next;
+    Node* prev = m_head;  
+    
+    while (current != m_tail) {
+        current->prev = prev;  
+        prev = current;        
+        current = current->next; 
+    }
+    
+    
+    m_tail->prev = prev;
+    prev->next = m_tail;
+}
+  /**
+   * @brief Faça a ordenação da lista encedeada utilizando o merge sort
+   * 
+   */
+  void sort() {
+  
+    //Base
+    if (m_len <= 1) return;
+    
+    m_head->next = merge_sort(m_head->next);
+    
+    // Reconstroi todos os ponteiros 'prev' que foram quebrados durante o merge sort
+    Restribuicao();
+  }
+  Node* merge_sort(Node* start) {
+    
+    if (start == m_tail || start->next == m_tail) {
+        return start; 
+    }
+    
+    Node* slow = start;  
+    Node* fast = start;  
+    
+    while (fast->next != m_tail && fast->next->next != m_tail) {
+        slow = slow->next;       
+        fast = fast->next->next; 
+    }
+    
+    
+    Node* mid = slow->next;  
+    slow->next = m_tail;     
+    
+    Node* esquerda = merge_sort(start);   
+    Node* direita = merge_sort(mid);    
+    
+    Node dummy;           
+    Node* tail = &dummy;  
+    dummy.next = m_tail;  
+    
+    while (esquerda != m_tail && direita != m_tail) {
+        
+        if (direita->data < esquerda->data) {
+            tail->next = direita;  
+            direita = direita->next; 
+        } else {
+            tail->next = esquerda;   
+            esquerda = esquerda->next;   
+        }
+        tail = tail->next; 
+    }
+    
+    tail->next = (esquerda != m_tail) ? esquerda : direita;
+    
+    return dummy.next;
+  }
 };
 
 //=== [VI] OPETARORS
@@ -812,7 +943,7 @@ inline bool operator==(const sc::list<T>& l1_, const sc::list<T>& l2_) {
 
   while(iniciol1 != l1_.cend()){
 
-    if(*iniciol1 != *iniciol2){
+    if( not (*iniciol1 == *iniciol2)){
       return false;
     }
     ++iniciol1;

@@ -844,228 +844,228 @@ int main() {
     EXPECT_TRUE(list_b.empty());  // List B must be empty (all nodes moved to A).
   }
 
-//  {
-//    BEGIN_TEST(tm3, "Splice 1", "splicing at the beginning.");
-//    which_lib::list<int> list_a{ 1, 2, 3, 4, 5 };              // List B
-//    which_lib::list<int> list_b{ 10, 20, 30 };                 // List A
-//    which_lib::list<int> list_r{ 10, 20, 30, 1, 2, 3, 4, 5 };  // List Result
-//
-//    auto where{ list_a.cbegin() };  // where do we splice into?
-//    list_a.splice(where, list_b);   // Merger B into A.
-//    EXPECT_EQ(list_r, list_a);      // List A must be equal to list Result.
-//    EXPECT_TRUE(list_b.empty());    // List B must be empty (all nodes moved to A).
-//  }
-//  {
-//    BEGIN_TEST(tm3, "Splice 2", "splicing at the end.");
-//    which_lib::list<int> list_a{ 1, 2, 3, 4, 5 };              // List B
-//    which_lib::list<int> list_b{ 10, 20, 30 };                 // List A
-//    which_lib::list<int> list_r{ 1, 2, 3, 4, 5, 10, 20, 30 };  // List Result
-//
-//    auto where{ list_a.cend() };   // where do we splice into?
-//    list_a.splice(where, list_b);  // Merger B into A.
-//    EXPECT_EQ(list_r, list_a);     // List A must be equal to list Result.
-//    EXPECT_TRUE(list_b.empty());   // List B must be empty (all nodes moved to A).
-//  }
-//  {
-//    BEGIN_TEST(tm3, "Splice 3", "splicing at the middle.");
-//    which_lib::list<int> list_a{ 1, 2, 3, 4, 5 };              // List B
-//    which_lib::list<int> list_b{ 10, 20, 30 };                 // List A
-//    which_lib::list<int> list_r{ 1, 2, 10, 20, 30, 3, 4, 5 };  // List Result
-//
-//    auto where{ list_a.cbegin() };  // where do we splice into?
-//    std::advance(where, 2);         // Jump 2 nodes.
-//    list_a.splice(where, list_b);   // Merger B into A.
-//    EXPECT_EQ(list_r, list_a);      // List A must be equal to list Result.
-//    EXPECT_TRUE(list_b.empty());    // List B must be empty (all nodes moved to A).
-//  }
-//  {
-//    BEGIN_TEST(tm3, "Splice 4", "splicing an empty list into another list.");
-//    which_lib::list<int> list_a{ 1, 2, 3, 4, 5 };  // List B
-//    which_lib::list<int> list_b;                   // List A
-//    which_lib::list<int> list_r{ 1, 2, 3, 4, 5 };  // List Result
-//
-//    auto where{ list_a.cbegin() };  // where do we splice into?
-//    std::advance(where, 2);         // Jump 2 nodes.
-//    list_a.splice(where, list_b);   // Merger B into A.
-//    EXPECT_EQ(list_r, list_a);      // List A must be equal to list Result.
-//    EXPECT_TRUE(list_b.empty());    // List B must be empty (all nodes moved to A).
-//  }
-//  {
-//    BEGIN_TEST(tm3, "Splice 5", "splicing an empty list into another list.");
-//    which_lib::list<int> list_a{ 1, 2, 3, 4 };         // List B
-//    which_lib::list<int> list_a_backup{ 1, 2, 3, 4 };  // List B
-//    which_lib::list<int> list_r[]{ { 10, 20, 1, 2, 3, 4 },
-//                                   { 1, 10, 20, 2, 3, 4 },
-//                                   { 1, 2, 10, 20, 3, 4 },
-//                                   { 1, 2, 3, 10, 20, 4 },
-//                                   { 1, 2, 3, 4, 10, 20 } };  // List Result
-//
-//    size_t i{ 0 };
-//    size_t how_many_times{ list_a.size() };
-//    while (i < how_many_times) {
-//      which_lib::list<int> list_b{ 10, 20 };  // List B
-//      list_a = list_a_backup;                 // restore original list
-//      auto where{ list_a.cbegin() };          // where do we splice into?
-//      std::advance(where, i);                 // Adavance splice position accordingly.
-//      list_a.splice(where, list_b);           // splice B into A.
-//      // std::cout << ">>> i = " << i << ", List A = " << list_a << '\n';
-//      EXPECT_EQ(list_r[i], list_a);  // List A must be equal to list Result.
-//      EXPECT_TRUE(list_b.empty());   // List B must be empty (all nodes moved to A).
-//      ++i;
-//    }
-//  }
-//
-//  {
-//    BEGIN_TEST(tm3, "Reverse 1", "reverse a regular list.");
-//    which_lib::list<int> list_a{ 1, 2, 3, 4, 5 };  // List B
-//    which_lib::list<int> list_r{ 5, 4, 3, 2, 1 };  // List Result
-//
-//    list_a.reverse();
-//    auto add_first{ list_a.begin() };
-//    auto add_last{ std::prev(list_a.end()) };
-//    EXPECT_EQ(list_r, list_a);  // List A must be equal to list Result.
-//    // Make sure no new node has been created.
-//    *add_first = 50;  // Iterators must remain valid.
-//    *add_last = 10;
-//    which_lib::list<int> list_r2{ 50, 4, 3, 2, 10 };  // List Result
-//    EXPECT_EQ(list_r2, list_a);                       // List A must be equal to list Result.
-//  }
-//  {
-//    BEGIN_TEST(tm3, "Reverse 2", "reversing a single element list.");
-//    which_lib::list<int> list_a{ 1 };  // List B
-//    which_lib::list<int> list_r{ 1 };  // List Result
-//
-//    list_a.reverse();
-//    EXPECT_EQ(list_r, list_a);  // List A must be equal to list Result.
-//  }
-//  {
-//    BEGIN_TEST(tm3, "Reverse 3", "reversing an empty list.");
-//    which_lib::list<int> list_a{ 1 };  // List B
-//    which_lib::list<int> list_r{ 1 };  // List Result
-//
-//    list_a.reverse();
-//    EXPECT_EQ(list_r, list_a);  // List A must be equal to list Result.
-//  }
-//
-//  {
-//    BEGIN_TEST(tm3, "Unique 1", "unique on a regular list.");
-//    which_lib::list<int> list_a{ 1, 2, 2, 3, 3, 2, 1, 1, 2 };  // List B
-//    which_lib::list<int> list_r{ 1, 2, 3, 2, 1, 2 };           // List Result
-//
-//    list_a.unique();
-//    auto add_first{ list_a.begin() };
-//    auto add_last{ std::prev(list_a.end()) };
-//    EXPECT_EQ(list_r, list_a);  // List A must be equal to list Result.
-//    // Make sure no new node has been created.
-//    *add_first = 10;  // Iterators must remain valid.
-//    *add_last = 20;
-//    which_lib::list<int> list_r2{ 10, 2, 3, 2, 1, 20 };  // List Result
-//    EXPECT_EQ(list_r2, list_a);                          // List A must be equal to list Result.
-//  }
-//
-//  {
-//    BEGIN_TEST(tm3, "Unique 2", "all equal to a single value.");
-//    which_lib::list<int> list_a{ 1, 1, 1, 1, 1 };  // List B
-//    which_lib::list<int> list_r{ 1 };              // List Result
-//
-//    list_a.unique();
-//    auto add_first{ list_a.begin() };
-//    EXPECT_EQ(list_r, list_a);  // List A must be equal to list Result.
-//    // Make sure no new node has been created.
-//    *add_first = 10;                     // Iterators must remain valid.
-//    which_lib::list<int> list_r2{ 10 };  // List Result
-//    EXPECT_EQ(list_r2, list_a);          // List A must be equal to list Result.
-//  }
-//  {
-//    BEGIN_TEST(tm3, "Unique 3", "list have already only unique elements.");
-//    which_lib::list<int> list_a{ 1, 2, 3, 4, 5 };  // List B
-//    which_lib::list<int> list_r{ 1, 2, 3, 4, 5 };  // List Result
-//
-//    list_a.unique();
-//    auto add_first{ list_a.begin() };
-//    EXPECT_EQ(list_r, list_a);  // List A must be equal to list Result.
-//    // Make sure no new node has been created.
-//    *add_first = 10;                                 // Iterators must remain valid.
-//    which_lib::list<int> list_r2{ 10, 2, 3, 4, 5 };  // List Result
-//    EXPECT_EQ(list_r2, list_a);                      // List A must be equal to list Result.
-//  }
-//  {
-//    BEGIN_TEST(tm3, "Unique 4", "unique on an empty list.");
-//    which_lib::list<int> list_a{};  // List B
-//    which_lib::list<int> list_r{};  // List Result
-//
-//    list_a.unique();
-//    EXPECT_EQ(list_r, list_a);  // List A must be equal to list Result.
-//  }
-//
-//  {
-//    BEGIN_TEST(tm3, "Sort 1", "sorting a regular list.");
-//    which_lib::list<int> list_a{ 4, 2, 1, 5, 3 };  // List B
-//    which_lib::list<int> list_r{ 1, 2, 3, 4, 5 };  // List Result
-//
-//    list_a.sort();
-//    auto add_first{ list_a.begin() };
-//    auto add_last{ std::prev(list_a.end()) };
-//    EXPECT_EQ(list_r, list_a);  // List A must be equal to list Result.
-//    // Make sure no new node has been created.
-//    *add_first = 10;  // Iterators must remain valid.
-//    *add_last = 50;
-//    which_lib::list<int> list_r2{ 10, 2, 3, 4, 50 };  // List Result
-//    EXPECT_EQ(list_r2, list_a);                       // List A must be equal to list Result.
-//  }
-//  {
-//    BEGIN_TEST(tm3, "Sort 2", "sorting an already sorted list.");
-//    which_lib::list<int> list_a{ 1, 2, 3, 4, 5 };  // List B
-//    which_lib::list<int> list_r{ 1, 2, 3, 4, 5 };  // List Result
-//
-//    list_a.sort();
-//    auto add_first{ list_a.begin() };
-//    auto add_last{ std::prev(list_a.end()) };
-//    EXPECT_EQ(list_r, list_a);  // List A must be equal to list Result.
-//    // Make sure no new node has been created.
-//    *add_first = 10;  // Iterators must remain valid.
-//    *add_last = 50;
-//    which_lib::list<int> list_r2{ 10, 2, 3, 4, 50 };  // List Result
-//    EXPECT_EQ(list_r2, list_a);                       // List A must be equal to list Result.
-//  }
-//  {
-//    BEGIN_TEST(tm3, "Sort 3", "sorting an empty list.");
-//    which_lib::list<int> list_a{};  // List B
-//    which_lib::list<int> list_r{};  // List Result
-//
-//    list_a.sort();
-//    EXPECT_EQ(list_r, list_a);  // List A must be equal to list Result.
-//  }
-//  {
-//    BEGIN_TEST(tm3, "Sort 4", "testing stability of the sorting algorithm.");
-//    struct Card {
-//      int value;
-//      std::string face;
-//      // Default comparator for Card type.
-//      inline bool operator<(const Card& a) const { return value < a.value; }
-//      inline bool operator==(const Card& a) const { return value == a.value; }
-//    };
-//    which_lib::list<Card> list_a{ { 10, "clubs" },  { 4, "hearts" }, { 8, "diamond" },
-//                                  { 10, "spades" }, { 4, "clubs" },  { 7, "spades" },
-//                                  { 8, "clubs" } };
-//    which_lib::list<Card> list_r{
-//      { 4, "hearts" }, { 4, "clubs" },  { 7, "spades" },  { 8, "diamond" },
-//      { 8, "clubs" },  { 10, "clubs" }, { 10, "spades" },
-//    };
-//
-//    auto add_first{ list_a.begin() };
-//    auto add_last{ std::prev(list_a.end()) };
-//    list_a.sort();
-//    EXPECT_EQ(list_r, list_a);  // List A must be equal to list Result.
-//    // Make sure no new node has been created.
-//    *add_first = { 100, "CLUBS" };  // Iterators must remain valid.
-//    *add_last = { 80, "CLUBS" };
-//    which_lib::list<Card> list_r2{
-//      { 4, "hearts" }, { 4, "clubs" },   { 7, "spades" },  { 8, "diamond" },
-//      { 80, "CLUBS" }, { 100, "CLUBS" }, { 10, "spades" },
-//    };
-//    EXPECT_EQ(list_r2, list_a);  // List A must be equal to list Result.
-//  }
+  {
+    BEGIN_TEST(tm3, "Splice 1", "splicing at the beginning.");
+    which_lib::list<int> list_a{ 1, 2, 3, 4, 5 };              // List B
+    which_lib::list<int> list_b{ 10, 20, 30 };                 // List A
+    which_lib::list<int> list_r{ 10, 20, 30, 1, 2, 3, 4, 5 };  // List Result
+
+    auto where{ list_a.cbegin() };  // where do we splice into?
+    list_a.splice(where, list_b);   // Merger B into A.
+    EXPECT_EQ(list_r, list_a);      // List A must be equal to list Result.
+    EXPECT_TRUE(list_b.empty());    // List B must be empty (all nodes moved to A).
+  }
+  {
+    BEGIN_TEST(tm3, "Splice 2", "splicing at the end.");
+    which_lib::list<int> list_a{ 1, 2, 3, 4, 5 };              // List B
+    which_lib::list<int> list_b{ 10, 20, 30 };                 // List A
+    which_lib::list<int> list_r{ 1, 2, 3, 4, 5, 10, 20, 30 };  // List Result
+
+    auto where{ list_a.cend() };   // where do we splice into?
+    list_a.splice(where, list_b);  // Merger B into A.
+    EXPECT_EQ(list_r, list_a);     // List A must be equal to list Result.
+    EXPECT_TRUE(list_b.empty());   // List B must be empty (all nodes moved to A).
+  }
+  {
+    BEGIN_TEST(tm3, "Splice 3", "splicing at the middle.");
+    which_lib::list<int> list_a{ 1, 2, 3, 4, 5 };              // List B
+    which_lib::list<int> list_b{ 10, 20, 30 };                 // List A
+    which_lib::list<int> list_r{ 1, 2, 10, 20, 30, 3, 4, 5 };  // List Result
+
+    auto where{ list_a.cbegin() };  // where do we splice into?
+    std::advance(where, 2);         // Jump 2 nodes.
+    list_a.splice(where, list_b);   // Merger B into A.
+    EXPECT_EQ(list_r, list_a);      // List A must be equal to list Result.
+    EXPECT_TRUE(list_b.empty());    // List B must be empty (all nodes moved to A).
+  }
+  {
+    BEGIN_TEST(tm3, "Splice 4", "splicing an empty list into another list.");
+    which_lib::list<int> list_a{ 1, 2, 3, 4, 5 };  // List B
+    which_lib::list<int> list_b;                   // List A
+    which_lib::list<int> list_r{ 1, 2, 3, 4, 5 };  // List Result
+
+    auto where{ list_a.cbegin() };  // where do we splice into?
+    std::advance(where, 2);         // Jump 2 nodes.
+    list_a.splice(where, list_b);   // Merger B into A.
+    EXPECT_EQ(list_r, list_a);      // List A must be equal to list Result.
+    EXPECT_TRUE(list_b.empty());    // List B must be empty (all nodes moved to A).
+  }
+  {
+    BEGIN_TEST(tm3, "Splice 5", "splicing an empty list into another list.");
+    which_lib::list<int> list_a{ 1, 2, 3, 4 };         // List B
+    which_lib::list<int> list_a_backup{ 1, 2, 3, 4 };  // List B
+    which_lib::list<int> list_r[]{ { 10, 20, 1, 2, 3, 4 },
+                                   { 1, 10, 20, 2, 3, 4 },
+                                   { 1, 2, 10, 20, 3, 4 },
+                                   { 1, 2, 3, 10, 20, 4 },
+                                   { 1, 2, 3, 4, 10, 20 } };  // List Result
+
+    size_t i{ 0 };
+    size_t how_many_times{ list_a.size() };
+    while (i < how_many_times) {
+      which_lib::list<int> list_b{ 10, 20 };  // List B
+      list_a = list_a_backup;                 // restore original list
+      auto where{ list_a.cbegin() };          // where do we splice into?
+      std::advance(where, i);                 // Adavance splice position accordingly.
+      list_a.splice(where, list_b);           // splice B into A.
+      // std::cout << ">>> i = " << i << ", List A = " << list_a << '\n';
+      EXPECT_EQ(list_r[i], list_a);  // List A must be equal to list Result.
+      EXPECT_TRUE(list_b.empty());   // List B must be empty (all nodes moved to A).
+      ++i;
+    }
+  }
+
+ {
+    BEGIN_TEST(tm3, "Reverse 1", "reverse a regular list.");
+    which_lib::list<int> list_a{ 1, 2, 3, 4, 5 };  // List B
+    which_lib::list<int> list_r{ 5, 4, 3, 2, 1 };  // List Result
+
+    list_a.reverse();
+    auto add_first{ list_a.begin() };
+    auto add_last{ std::prev(list_a.end()) };
+    EXPECT_EQ(list_r, list_a);  // List A must be equal to list Result.
+    // Make sure no new node has been created.
+    *add_first = 50;  // Iterators must remain valid.
+    *add_last = 10;
+    which_lib::list<int> list_r2{ 50, 4, 3, 2, 10 };  // List Result
+    EXPECT_EQ(list_r2, list_a);                       // List A must be equal to list Result.
+  }
+  {
+    BEGIN_TEST(tm3, "Reverse 2", "reversing a single element list.");
+    which_lib::list<int> list_a{ 1 };  // List B
+    which_lib::list<int> list_r{ 1 };  // List Result
+
+    list_a.reverse();
+    EXPECT_EQ(list_r, list_a);  // List A must be equal to list Result.
+  }
+  {
+    BEGIN_TEST(tm3, "Reverse 3", "reversing an empty list.");
+    which_lib::list<int> list_a{ 1 };  // List B
+    which_lib::list<int> list_r{ 1 };  // List Result
+
+    list_a.reverse();
+    EXPECT_EQ(list_r, list_a);  // List A must be equal to list Result.
+  }
+
+  {
+    BEGIN_TEST(tm3, "Unique 1", "unique on a regular list.");
+    which_lib::list<int> list_a{ 1, 2, 2, 3, 3, 2, 1, 1, 2 };  // List B
+    which_lib::list<int> list_r{ 1, 2, 3, 2, 1, 2 };           // List Result
+
+    list_a.unique();
+    auto add_first{ list_a.begin() };
+    auto add_last{ std::prev(list_a.end()) };
+    EXPECT_EQ(list_r, list_a);  // List A must be equal to list Result.
+    // Make sure no new node has been created.
+    *add_first = 10;  // Iterators must remain valid.
+    *add_last = 20;
+    which_lib::list<int> list_r2{ 10, 2, 3, 2, 1, 20 };  // List Result
+    EXPECT_EQ(list_r2, list_a);                          // List A must be equal to list Result.
+  }
+
+  {
+    BEGIN_TEST(tm3, "Unique 2", "all equal to a single value.");
+    which_lib::list<int> list_a{ 1, 1, 1, 1, 1 };  // List B
+    which_lib::list<int> list_r{ 1 };              // List Result
+
+    list_a.unique();
+    auto add_first{ list_a.begin() };
+    EXPECT_EQ(list_r, list_a);  // List A must be equal to list Result.
+    // Make sure no new node has been created.
+    *add_first = 10;                     // Iterators must remain valid.
+    which_lib::list<int> list_r2{ 10 };  // List Result
+    EXPECT_EQ(list_r2, list_a);          // List A must be equal to list Result.
+  }
+  {
+    BEGIN_TEST(tm3, "Unique 3", "list have already only unique elements.");
+    which_lib::list<int> list_a{ 1, 2, 3, 4, 5 };  // List B
+    which_lib::list<int> list_r{ 1, 2, 3, 4, 5 };  // List Result
+
+    list_a.unique();
+    auto add_first{ list_a.begin() };
+    EXPECT_EQ(list_r, list_a);  // List A must be equal to list Result.
+    // Make sure no new node has been created.
+    *add_first = 10;                                 // Iterators must remain valid.
+    which_lib::list<int> list_r2{ 10, 2, 3, 4, 5 };  // List Result
+    EXPECT_EQ(list_r2, list_a);                      // List A must be equal to list Result.
+  }
+  {
+    BEGIN_TEST(tm3, "Unique 4", "unique on an empty list.");
+    which_lib::list<int> list_a{};  // List B
+    which_lib::list<int> list_r{};  // List Result
+
+    list_a.unique();
+    EXPECT_EQ(list_r, list_a);  // List A must be equal to list Result.
+  }
+
+  {
+    BEGIN_TEST(tm3, "Sort 1", "sorting a regular list.");
+    which_lib::list<int> list_a{ 4, 2, 1, 5, 3 };  // List B
+    which_lib::list<int> list_r{ 1, 2, 3, 4, 5 };  // List Result
+
+    list_a.sort();
+    auto add_first{ list_a.begin() };
+    auto add_last{ std::prev(list_a.end()) };
+    EXPECT_EQ(list_r, list_a);  // List A must be equal to list Result.
+    // Make sure no new node has been created.
+    *add_first = 10;  // Iterators must remain valid.
+    *add_last = 50;
+    which_lib::list<int> list_r2{ 10, 2, 3, 4, 50 };  // List Result
+    EXPECT_EQ(list_r2, list_a);                       // List A must be equal to list Result.
+  }
+  {
+    BEGIN_TEST(tm3, "Sort 2", "sorting an already sorted list.");
+    which_lib::list<int> list_a{ 1, 2, 3, 4, 5 };  // List B
+    which_lib::list<int> list_r{ 1, 2, 3, 4, 5 };  // List Result
+
+    list_a.sort();
+    auto add_first{ list_a.begin() };
+    auto add_last{ std::prev(list_a.end()) };
+    EXPECT_EQ(list_r, list_a);  // List A must be equal to list Result.
+    // Make sure no new node has been created.
+    *add_first = 10;  // Iterators must remain valid.
+    *add_last = 50;
+    which_lib::list<int> list_r2{ 10, 2, 3, 4, 50 };  // List Result
+    EXPECT_EQ(list_r2, list_a);                       // List A must be equal to list Result.
+  }
+  {
+    BEGIN_TEST(tm3, "Sort 3", "sorting an empty list.");
+    which_lib::list<int> list_a{};  // List B
+    which_lib::list<int> list_r{};  // List Result
+
+    list_a.sort();
+    EXPECT_EQ(list_r, list_a);  // List A must be equal to list Result.
+  }
+  {
+    BEGIN_TEST(tm3, "Sort 4", "testing stability of the sorting algorithm.");
+    struct Card {
+      int value;
+      std::string face;
+      // Default comparator for Card type.
+      inline bool operator<(const Card& a) const { return value < a.value; }
+      inline bool operator==(const Card& a) const { return value == a.value; }
+    };
+    which_lib::list<Card> list_a{ { 10, "clubs" },  { 4, "hearts" }, { 8, "diamond" },
+                                  { 10, "spades" }, { 4, "clubs" },  { 7, "spades" },
+                                  { 8, "clubs" } };
+    which_lib::list<Card> list_r{
+      { 4, "hearts" }, { 4, "clubs" },  { 7, "spades" },  { 8, "diamond" },
+      { 8, "clubs" },  { 10, "clubs" }, { 10, "spades" },
+    };
+
+    auto add_first{ list_a.begin() };
+    auto add_last{ std::prev(list_a.end()) };
+    list_a.sort();
+    EXPECT_EQ(list_r, list_a);  // List A must be equal to list Result.
+    // Make sure no new node has been created.
+    *add_first = { 100, "CLUBS" };  // Iterators must remain valid.
+    *add_last = { 80, "CLUBS" };
+    which_lib::list<Card> list_r2{
+      { 4, "hearts" }, { 4, "clubs" },   { 7, "spades" },  { 8, "diamond" },
+      { 80, "CLUBS" }, { 100, "CLUBS" }, { 10, "spades" },
+    };
+    EXPECT_EQ(list_r2, list_a);  // List A must be equal to list Result.
+  }
 
   std::cout << std::endl;
   tm3.summary();
